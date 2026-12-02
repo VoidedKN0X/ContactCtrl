@@ -1,5 +1,7 @@
 package com.vknxworks.contactctrl.ui.nav
 
+import com.vknxworks.contactctrl.ui.theme.pulseGlow
+import com.vknxworks.contactctrl.ui.theme.LocalCtrlColors
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -152,7 +154,7 @@ private fun MainScaffold() {
     }
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
-        BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark)) {
             if (maxWidth >= 600.dp) {
                 Row(Modifier.fillMaxSize()) {
                     NavigationRail(
