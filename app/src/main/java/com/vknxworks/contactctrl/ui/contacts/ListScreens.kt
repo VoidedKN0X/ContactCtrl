@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl.ui.contacts
 
+import com.vknxworks.contactctrl.ui.theme.PulseRingHero
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -191,6 +192,19 @@ fun ContactsScreen() {
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = 24.dp),
             ) {
+                if (query.isBlank()) {
+                    item(key = "hero", contentType = "hero") {
+                        // Pulse: the number of contacts as one glowing ring.
+                        val favs = filtered.count { it.starred }
+                        PulseRingHero(
+                            value = filtered.size.toString(),
+                            label = stringResource(R.string.tab_contacts),
+                            fraction = if (filtered.isNotEmpty()) 1f else 0f,
+                            line = pluralStringResource(R.plurals.hero_favourites, favs, favs),
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
+                    }
+                }
                 // Favourites first when not searching, like a phone book's front page.
                 if (favourites.isNotEmpty()) {
                     stickyHeader(key = "h-fav", contentType = "header") { LetterHeader(stringResource(R.string.tab_favourites)) }

@@ -374,4 +374,8 @@
     <string name="pulse_appearance">Weergave</string>
     <string name="pulse_wallpaper">Kleur uit je achtergrond</string>
     <string name="pulse_wallpaper_subtitle">Gebruik de kleur van je achtergrond als accentkleur in plaats van die van de app</string>
+    <plurals name="hero_favourites">
+        <item quantity="one">%1$d favoriet</item>
+        <item quantity="other">%1$d favorieten</item>
+    </plurals>
 </resources>

@@ -344,4 +344,9 @@
     <string name="pulse_appearance">Apparence</string>
     <string name="pulse_wallpaper">Couleur du fond d\'écran</string>
     <string name="pulse_wallpaper_subtitle">Utiliser la couleur de votre fond d\'écran comme couleur d\'accent au lieu de celle de l\'app</string>
+    <plurals name="hero_favourites">
+        <item quantity="one">%1$d favori</item>
+        <item quantity="many">%1$d favoris</item>
+        <item quantity="other">%1$d favoris</item>
+    </plurals>
 </resources>
