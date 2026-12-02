@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl
 
+import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import android.content.ContentUris
 import android.content.Intent
 import android.net.Uri
@@ -76,7 +77,7 @@ class PickerActivity : ComponentActivity() {
         secureBeforeFirstFrame()
         setContent {
             CtrlWindow(this) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
                     ContactsPermissionGate(onGranted = {}) {
                         PickerScreen(mode, onCancel = { setResult(RESULT_CANCELED); finish() }) { uri ->
                             setResult(RESULT_OK, Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))

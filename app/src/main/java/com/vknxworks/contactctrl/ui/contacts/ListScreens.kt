@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl.ui.contacts
 
+import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import com.vknxworks.contactctrl.ui.theme.PulseRingHero
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -382,7 +383,7 @@ fun SearchField(query: String, onChange: (String) -> Unit) {
 
 @Composable
 fun LetterHeader(text: String) {
-    Box(Modifier.fillMaxWidth().background(CtrlColors.Background).padding(horizontal = Gutter, vertical = 8.dp)) {
+    Box(Modifier.fillMaxWidth().pulseBackground().padding(horizontal = Gutter, vertical = 8.dp)) {
         SectionLabel(text, color = CtrlColors.AccentText)
     }
 }

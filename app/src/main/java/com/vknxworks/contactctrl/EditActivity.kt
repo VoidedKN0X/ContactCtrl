@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl
 
+import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -52,7 +53,7 @@ class EditActivity : ComponentActivity() {
         secureBeforeFirstFrame()
         setContent {
             CtrlWindow(this) {
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
                     ContactsPermissionGate(onGranted = { container.contacts.start() }) {
                         EditFlow(launch, firstStart = savedInstanceState == null)
                     }
