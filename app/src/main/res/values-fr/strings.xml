@@ -341,4 +341,7 @@
     <string name="settings_import_body">Ces paramètres seront remplacés par ceux du fichier :\n\n%1$s</string>
     <string name="settings_import_replace">Remplacer</string>
     <string name="settings_imported">Paramètres importés</string>
+    <string name="pulse_appearance">Apparence</string>
+    <string name="pulse_wallpaper">Couleur du fond d\'écran</string>
+    <string name="pulse_wallpaper_subtitle">Utiliser la couleur de votre fond d\'écran comme couleur d\'accent au lieu de celle de l\'app</string>
 </resources>

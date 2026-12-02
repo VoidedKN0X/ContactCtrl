@@ -340,4 +340,7 @@
     <string name="settings_import_body">These settings will be replaced by the ones in the file:\n\n%1$s</string>
     <string name="settings_import_replace">Replace</string>
     <string name="settings_imported">Settings imported</string>
+    <string name="pulse_appearance">Appearance</string>
+    <string name="pulse_wallpaper">Colour from wallpaper</string>
+    <string name="pulse_wallpaper_subtitle">Use your wallpaper\'s colour as the accent instead of this app\'s own</string>
 </resources>

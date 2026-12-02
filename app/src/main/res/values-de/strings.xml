@@ -341,4 +341,7 @@
     <string name="settings_import_body">Diese Einstellungen werden durch die aus der Datei ersetzt:\n\n%1$s</string>
     <string name="settings_import_replace">Ersetzen</string>
     <string name="settings_imported">Einstellungen importiert</string>
+    <string name="pulse_appearance">Darstellung</string>
+    <string name="pulse_wallpaper">Farbe vom Hintergrundbild</string>
+    <string name="pulse_wallpaper_subtitle">Nutze die Farbe deines Hintergrundbilds als Akzentfarbe statt der eigenen Farbe der App</string>
 </resources>
