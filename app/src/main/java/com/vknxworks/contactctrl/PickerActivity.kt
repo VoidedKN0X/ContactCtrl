@@ -77,7 +77,7 @@ class PickerActivity : ComponentActivity() {
         secureBeforeFirstFrame()
         setContent {
             CtrlWindow(this) {
-                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
+                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
                     ContactsPermissionGate(onGranted = {}) {
                         PickerScreen(mode, onCancel = { setResult(RESULT_CANCELED); finish() }) { uri ->
                             setResult(RESULT_OK, Intent().setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))

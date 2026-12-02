@@ -53,7 +53,7 @@ class EditActivity : ComponentActivity() {
         secureBeforeFirstFrame()
         setContent {
             CtrlWindow(this) {
-                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent) {
+                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
                     ContactsPermissionGate(onGranted = { container.contacts.start() }) {
                         EditFlow(launch, firstStart = savedInstanceState == null)
                     }
