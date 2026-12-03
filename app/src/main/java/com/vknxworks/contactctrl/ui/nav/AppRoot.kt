@@ -1,4 +1,5 @@
 package com.vknxworks.contactctrl.ui.nav
+import com.vknxworks.contactctrl.ui.theme.islandSource
 
 import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import com.vknxworks.contactctrl.ui.theme.PulseStatusBar
@@ -217,7 +218,7 @@ private fun PhoneLayout(navController: NavHostController, showTabs: Boolean, sel
 @Composable
 private fun AppNavHost(navController: NavHostController) {
     val c = LocalContext.current.container
-    NavHost(navController, startDestination = ContactsRoute) {
+    NavHost(navController, startDestination = ContactsRoute, modifier = Modifier.islandSource()) {
         composable<ContactsRoute> { Gate { ContactsScreen() } }
         composable<FavouritesRoute> { Gate { FavouritesScreen() } }
         composable<YouRoute> { YouScreen() }
