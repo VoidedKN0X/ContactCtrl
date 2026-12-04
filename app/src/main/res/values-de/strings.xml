@@ -350,4 +350,6 @@
         <item quantity="one">%1$d Favorit</item>
         <item quantity="other">%1$d Favoriten</item>
     </plurals>
+    <!-- Easter eggs -->
+    <string name="egg_its_you">Ja, das bist du 👋</string>
 </resources>

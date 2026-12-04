@@ -380,4 +380,6 @@
         <item quantity="one">%1$d favoriet</item>
         <item quantity="other">%1$d favorieten</item>
     </plurals>
+    <!-- Easter eggs -->
+    <string name="egg_its_you">Ja, dat ben jij 👋</string>
 </resources>

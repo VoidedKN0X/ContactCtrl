@@ -1,4 +1,7 @@
 package com.vknxworks.contactctrl.ui.contacts
+import androidx.compose.runtime.LaunchedEffect
+import com.vknxworks.contactctrl.ui.theme.EggKind
+import com.vknxworks.contactctrl.ui.theme.rememberEgg
 
 import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import com.vknxworks.contactctrl.ui.theme.PulseRingHero
@@ -124,6 +127,22 @@ fun ContactsScreen() {
     val loaded by c.contacts.loaded.collectAsStateWithLifecycle()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
+    // Easter egg: searching for yourself (your name on the phone's own profile, or "me").
+    val egg = rememberEgg()
+    val itsYou = stringResource(R.string.egg_its_you)
+    val eggContext = androidx.compose.ui.platform.LocalContext.current
+    val myName by androidx.compose.runtime.produceState<String?>(null) {
+        value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            runCatching {
+                eggContext.contentResolver.query(android.provider.ContactsContract.Profile.CONTENT_URI, arrayOf(android.provider.ContactsContract.Profile.DISPLAY_NAME), null, null, null)
+                    ?.use { if (it.moveToFirst()) it.getString(0) else null }
+            }.getOrNull()
+        }
+    }
+    LaunchedEffect(query, myName) {
+        val q = query.trim()
+        if (q.lowercase() in setOf("me", "ik", "moi", "ich") || (!myName.isNullOrBlank() && q.equals(myName, ignoreCase = true))) egg.fire(itsYou, EggKind.Note)
+    }
     // "" all contacts, "a:<account key>" one account, "g:<label id>" one label. Kept while the app runs.
     var filter by rememberSaveable { mutableStateOf("") }
     var filterSheet by remember { mutableStateOf(false) }
