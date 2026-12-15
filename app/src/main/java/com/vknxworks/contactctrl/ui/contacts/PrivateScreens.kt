@@ -103,12 +103,12 @@ fun PrivateScreen() {
         )
         when {
             state is PrivateContactsStore.State.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CtrlColors.AccentText) }
-            state is PrivateContactsStore.State.Unreadable -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_unreadable), stringResource(R.string.private_unreadable_body), modifier = Modifier.bottomClearance())
-            all.isEmpty() -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_empty), stringResource(R.string.private_empty_body), modifier = Modifier.bottomClearance())
+            state is PrivateContactsStore.State.Unreadable -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_unreadable), stringResource(R.string.private_unreadable_body))
+            all.isEmpty() -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_empty), stringResource(R.string.private_empty_body))
             else -> {
                 SearchField(query, onChange = { query = it })
                 if (shown.isEmpty()) {
-                    MessageView(Icons.Outlined.Search, stringResource(R.string.search_none, query.trim()), modifier = Modifier.bottomClearance())
+                    MessageView(Icons.Outlined.Search, stringResource(R.string.search_none, query.trim()))
                 } else {
                     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                         items(shown, key = { it.lookupKey }, contentType = { "contact" }) { contact ->

@@ -205,8 +205,8 @@ fun ContactsScreen() {
         when {
             !loaded -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CtrlColors.AccentText) }
             all.isEmpty() -> EmptyContacts(Modifier.bottomClearance())
-            filtered.isEmpty() -> MessageView(Icons.Outlined.FilterList, stringResource(R.string.filter_empty), modifier = Modifier.bottomClearance())
-            shown.isEmpty() -> MessageView(Icons.Outlined.Search, stringResource(R.string.search_none, query.trim()), modifier = Modifier.bottomClearance())
+            filtered.isEmpty() -> MessageView(Icons.Outlined.FilterList, stringResource(R.string.filter_empty))
+            shown.isEmpty() -> MessageView(Icons.Outlined.Search, stringResource(R.string.search_none, query.trim()))
             else -> LazyColumn(
                 state = listState,
                 modifier = Modifier.fillMaxSize(),
@@ -283,7 +283,7 @@ fun FavouritesScreen() {
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TabTitle(stringResource(R.string.tab_favourites))
         if (favourites.isEmpty()) {
-            MessageView(Icons.Outlined.StarBorder, stringResource(R.string.fav_empty), stringResource(R.string.fav_empty_body), modifier = Modifier.bottomClearance())
+            MessageView(Icons.Outlined.StarBorder, stringResource(R.string.fav_empty), stringResource(R.string.fav_empty_body))
         } else {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(favourites, key = { it.id }, contentType = { "contact" }) { contact ->

@@ -1,5 +1,10 @@
 package com.vknxworks.contactctrl
 
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.only
 import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import android.content.Intent
 import android.net.Uri
@@ -53,7 +58,8 @@ class EditActivity : ComponentActivity() {
         secureBeforeFirstFrame()
         setContent {
             CtrlWindow(this) {
-                Surface(Modifier.fillMaxSize().pulseBackground(), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
+                // Sideways, clear of the navigation buttons and the camera cutout (the background stays edge to edge).
+                Surface(Modifier.fillMaxSize().pulseBackground().windowInsetsPadding(androidx.compose.foundation.layout.WindowInsets.navigationBars.union(androidx.compose.foundation.layout.WindowInsets.displayCutout).only(androidx.compose.foundation.layout.WindowInsetsSides.Horizontal)), color = androidx.compose.ui.graphics.Color.Transparent, contentColor = androidx.compose.material3.MaterialTheme.colorScheme.onBackground) {
                     ContactsPermissionGate(onGranted = { container.contacts.start() }) {
                         EditFlow(launch, firstStart = savedInstanceState == null)
                     }
