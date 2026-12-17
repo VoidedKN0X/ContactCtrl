@@ -10,6 +10,15 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/VoidedKN0X/ContactCtrl"><img src=".github/assets/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a> <a href="https://voidedkn0x.github.io/CtrlF-Droid/"><img src=".github/assets/badge_ctrlf-droid.png" alt="Get it from our F-Droid repo" height="80"></a>
 
+## Screenshots
+
+<p>
+<img src=".github/assets/screenshots/1-contacts.png" width="200" alt="Contacts">
+<img src=".github/assets/screenshots/2-contact.png" width="200" alt="Contact">
+<img src=".github/assets/screenshots/3-list.png" width="200" alt="List">
+<img src=".github/assets/screenshots/4-edit.png" width="200" alt="Edit">
+</p>
+
 ## Features
 
 - **Works fully offline.** ContactCtrl doesn't have the internet permission and never goes online. It reads and writes Android's own contacts storage, which every app and sync account shares, so nothing is duplicated
