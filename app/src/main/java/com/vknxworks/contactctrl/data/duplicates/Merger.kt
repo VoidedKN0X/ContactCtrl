@@ -72,11 +72,7 @@ class Merger(private val context: Context, scope: CoroutineScope) {
         .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
     /** The phone's country, for phone numbers written without a country code (no permission needed). */
-    fun region(): String? {
-        val tm = context.getSystemService(TelephonyManager::class.java)
-        val fromPhone = runCatching { tm?.simCountryIso?.takeIf { it.isNotBlank() } ?: tm?.networkCountryIso?.takeIf { it.isNotBlank() } }.getOrNull()
-        return (fromPhone ?: Locale.getDefault().country).takeIf { it.isNotBlank() }?.uppercase(Locale.ROOT)
-    }
+    fun region(): String? = phoneRegion(context)
 
     /** Remembers that the contacts of a group are not the same person. */
     suspend fun dismiss(group: DupGroup) = edit { p ->
@@ -180,4 +176,11 @@ class Merger(private val context: Context, scope: CoroutineScope) {
         const val MAX_RAWS = 60
         const val MAX_RECORDS = 100
     }
+}
+
+/** The country numbers without a country code belong to: the SIM's, the network's, or the phone's language setting's. */
+fun phoneRegion(context: Context): String? {
+    val tm = context.getSystemService(TelephonyManager::class.java)
+    val fromPhone = runCatching { tm?.simCountryIso?.takeIf { it.isNotBlank() } ?: tm?.networkCountryIso?.takeIf { it.isNotBlank() } }.getOrNull()
+    return (fromPhone ?: Locale.getDefault().country).takeIf { it.isNotBlank() }?.uppercase(Locale.ROOT)
 }

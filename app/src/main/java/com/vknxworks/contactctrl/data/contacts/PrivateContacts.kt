@@ -99,7 +99,7 @@ private data class PrivateFileV1(val version: Int = 1, val contacts: List<Privat
  * (the Keystore key is gone, the file is damaged) is never overwritten or deleted, and the store stays
  * read-only until that is sorted out.
  */
-class PrivateContactsStore(context: Context, private val scope: CoroutineScope, private val keys: DataKeyStore) {
+class PrivateContactsStore(private val app: Context, private val scope: CoroutineScope, private val keys: DataKeyStore) {
     sealed interface State {
         data object Loading : State
         data class Ready(val contacts: List<PrivateContact>) : State
@@ -107,8 +107,8 @@ class PrivateContactsStore(context: Context, private val scope: CoroutineScope, 
         data object Unreadable : State
     }
 
-    private val file = File(context.filesDir, FILE)
-    private val tmp = File(context.filesDir, "$FILE.tmp")
+    private val file = File(app.filesDir, FILE)
+    private val tmp = File(app.filesDir, "$FILE.tmp")
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
     private val mutex = Mutex()
 
@@ -150,8 +150,19 @@ class PrivateContactsStore(context: Context, private val scope: CoroutineScope, 
                 false
             }
         }
-        if (ok) _state.value = State.Ready(next)
+        if (ok) {
+            _state.value = State.Ready(next)
+            PrivateNamesProvider.changed(app)
+        }
         ok
+    }
+
+    /** The name of the private contact with [number]; null when there is none or the file can't be opened. */
+    suspend fun nameFor(number: String, region: String?): String? {
+        val ready = state.value as? State.Ready ?: mutex.withLock {
+            (_state.value as? State.Ready) ?: withContext(Dispatchers.IO) { read() }.also { _state.value = it } as? State.Ready
+        } ?: return null
+        return PrivateNamesProvider.match(ready.contacts, number, region)
     }
 
     fun get(id: String): PrivateContact? = (state.value as? State.Ready)?.contacts?.firstOrNull { it.id == id }

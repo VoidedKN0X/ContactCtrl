@@ -277,7 +277,7 @@
     <string name="private_new">Nieuw privécontact</string>
     <string name="private_edit">Privécontact bewerken</string>
     <string name="private_empty">Geen privécontacten</string>
-    <string name="private_empty_body">Privécontacten blijven in ContactCtrl, versleuteld. Andere apps zien ze niet: je telefoon-app, messengers en back-ups tonen hun namen niet. Tik op + om er een toe te voegen, of gebruik Privé maken op de pagina van een contact.</string>
+    <string name="private_empty_body">Privécontacten blijven in ContactCtrl, versleuteld. Andere apps zien ze niet: je telefoon-app, messengers en back-ups tonen hun namen niet. Alleen CallCtrl kan ze tonen, als je dat in Instellingen aanzet. Tik op + om er een toe te voegen, of gebruik Privé maken op de pagina van een contact.</string>
     <string name="private_unreadable">Privécontacten kunnen niet geopend worden</string>
     <string name="private_unreadable_body">De sleutel die ze versleutelt is niet meer beschikbaar op deze telefoon (bijvoorbeeld na het terugzetten van de telefoon vanaf een andere), of het bestand is beschadigd. ContactCtrl laat het bestand precies zoals het is en verandert niets.</string>
     <string name="private_save_failed">Het privécontact kon niet bewaard worden. Er wordt niets onversleuteld bewaard.</string>
@@ -404,4 +404,6 @@
     <string name="import_protected_title">Beveiligde back-up</string>
     <string name="import_protected_body">Deze back-up is versleuteld. Typ het back-upwachtwoord waarmee hij gemaakt is.</string>
     <string name="import_protected_open">Openen</string>
+    <string name="names_in_callctrl">Privénamen tonen in CallCtrl</string>
+    <string name="names_in_callctrl_sub">CallCtrl kan vragen van wie een nummer is en toont de naam, ook op het vergrendelscherm tijdens een oproep. Het kan je privécontacten niet opsommen, en geen enkele andere app krijgt antwoord.</string>
 </resources>

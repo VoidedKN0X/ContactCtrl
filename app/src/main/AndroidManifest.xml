@@ -195,6 +195,15 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <!-- The name of a private contact for CallCtrl, and only for CallCtrl: PrivateNamesProvider checks the asking
+             app's name and signing key itself (a permission would only work when ContactCtrl is installed first), and
+             answers nothing until "Show private names in CallCtrl" is on. -->
+        <provider
+            android:name=".data.contacts.PrivateNamesProvider"
+            android:authorities="${applicationId}.names"
+            android:exported="true"
+            tools:ignore="ExportedContentProvider" />
+
         <!-- No downloadable emoji font: don't let androidx.emoji2 look one up from a font provider
              at start-up. Emoji are drawn with the phone's own emoji font instead. -->
         <provider

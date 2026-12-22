@@ -311,7 +311,7 @@
     <string name="private_new">Neuer privater Kontakt</string>
     <string name="private_edit">Privaten Kontakt bearbeiten</string>
     <string name="private_empty">Keine privaten Kontakte</string>
-    <string name="private_empty_body">Private Kontakte bleiben verschlüsselt in ContactCtrl. Andere Apps sehen sie nicht: Deine Telefon-App, Messenger und Sicherungen zeigen ihre Namen nicht. Tippe auf +, um einen hinzuzufügen, oder nutze Privat machen auf der Seite eines Kontakts.</string>
+    <string name="private_empty_body">Private Kontakte bleiben verschlüsselt in ContactCtrl. Andere Apps sehen sie nicht: Deine Telefon-App, Messenger und Sicherungen zeigen ihre Namen nicht. Nur CallCtrl kann sie zeigen, wenn du das in den Einstellungen einschaltest. Tippe auf +, um einen hinzuzufügen, oder nutze Privat machen auf der Seite eines Kontakts.</string>
     <string name="private_unreadable">Private Kontakte können nicht geöffnet werden</string>
     <string name="private_unreadable_body">Der Schlüssel, der sie verschlüsselt, ist auf diesem Smartphone nicht mehr verfügbar (zum Beispiel nach einer Wiederherstellung von einem anderen Smartphone), oder die Datei ist beschädigt. ContactCtrl lässt die Datei genau so, wie sie ist, und ändert nichts.</string>
     <string name="private_save_failed">Privater Kontakt konnte nicht gespeichert werden. Nichts wird unverschlüsselt gespeichert.</string>
@@ -374,4 +374,6 @@
     <string name="import_protected_title">Geschützte Sicherung</string>
     <string name="import_protected_body">Diese Sicherung ist verschlüsselt. Gib das Sicherungspasswort ein, mit dem sie erstellt wurde.</string>
     <string name="import_protected_open">Öffnen</string>
+    <string name="names_in_callctrl">Private Namen in CallCtrl zeigen</string>
+    <string name="names_in_callctrl_sub">CallCtrl kann fragen, wem eine Nummer gehört, und zeigt den Namen, bei einem Anruf auch auf dem Sperrbildschirm. Es kann deine privaten Kontakte nicht auflisten, und keine andere App bekommt eine Antwort.</string>
 </resources>

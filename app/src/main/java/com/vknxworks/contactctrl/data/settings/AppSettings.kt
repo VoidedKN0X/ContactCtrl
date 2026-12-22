@@ -68,6 +68,8 @@ data class AppSettings(
     val hideScreenshots: Boolean = false,
     /** "Hide in recent apps": the Recents view shows a blank card. Screenshots still work. */
     val hideRecents: Boolean = false,
+    /** CallCtrl may ask for the name of a private contact that calls (PrivateNamesProvider). Never exported. */
+    val namesInCallCtrl: Boolean = false,
     /** A notification on the morning of a contact's birthday. */
     val birthdayReminders: Boolean = false,
     /** The hour (0-23) the birthday notification comes, give or take the phone's battery saving. */
@@ -95,6 +97,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val lockTimeout = stringPreferencesKey("lock_timeout")
         val hideScreenshots = booleanPreferencesKey("hide_screenshots")
         val hideRecents = booleanPreferencesKey("hide_recents")
+        val namesInCallCtrl = booleanPreferencesKey("names_in_callctrl")
         val birthdayReminders = booleanPreferencesKey("birthday_reminders")
         val birthdayHour = intPreferencesKey("birthday_hour")
         val backupOn = booleanPreferencesKey("backup_on")
@@ -139,6 +142,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         lockTimeout = enumOr(this[K.lockTimeout], LockTimeout.IMMEDIATELY),
         hideScreenshots = this[K.hideScreenshots] ?: false,
         hideRecents = this[K.hideRecents] ?: false,
+        namesInCallCtrl = this[K.namesInCallCtrl] ?: false,
         birthdayReminders = this[K.birthdayReminders] ?: false,
         birthdayHour = (this[K.birthdayHour] ?: 9).coerceIn(0, 23),
         backupOn = this[K.backupOn] ?: false,
@@ -165,6 +169,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.lockTimeout] = s.lockTimeout.name
                 p[K.hideScreenshots] = s.hideScreenshots
                 p[K.hideRecents] = s.hideRecents
+                p[K.namesInCallCtrl] = s.namesInCallCtrl
                 p[K.birthdayReminders] = s.birthdayReminders
                 p[K.birthdayHour] = s.birthdayHour
                 p[K.backupOn] = s.backupOn
@@ -174,6 +179,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.lastBackupAt] = s.lastBackupAt
                 p[K.lastBackupFailed] = s.lastBackupFailed
             }
+            com.vknxworks.contactctrl.data.contacts.PrivateNamesProvider.changed(context)
         } catch (e: IOException) {
             // Nothing to do: the settings stay as they were.
         }

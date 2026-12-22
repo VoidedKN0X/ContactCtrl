@@ -311,7 +311,7 @@
     <string name="private_new">Nouveau contact privé</string>
     <string name="private_edit">Modifier le contact privé</string>
     <string name="private_empty">Aucun contact privé</string>
-    <string name="private_empty_body">Les contacts privés restent dans ContactCtrl, chiffrés. Les autres applis ne les voient pas : votre appli Téléphone, vos messageries et vos sauvegardes n\'afficheront pas leurs noms. Appuyez sur + pour en ajouter un, ou utilisez Rendre privé sur la page d\'un contact.</string>
+    <string name="private_empty_body">Les contacts privés restent dans ContactCtrl, chiffrés. Les autres applis ne les voient pas : votre appli Téléphone, vos messageries et vos sauvegardes n\'afficheront pas leurs noms. Seul CallCtrl peut les afficher, si vous l’activez dans les paramètres. Appuyez sur + pour en ajouter un, ou utilisez Rendre privé sur la page d\'un contact.</string>
     <string name="private_unreadable">Impossible d\'ouvrir les contacts privés</string>
     <string name="private_unreadable_body">La clé qui les chiffre n\'est plus disponible sur ce téléphone (par exemple après une restauration depuis un autre téléphone), ou le fichier est endommagé. ContactCtrl laisse le fichier exactement tel quel et ne modifie rien.</string>
     <string name="private_save_failed">Impossible d\'enregistrer le contact privé. Rien n\'est enregistré sans chiffrement.</string>
@@ -375,4 +375,6 @@
     <string name="import_protected_title">Sauvegarde protégée</string>
     <string name="import_protected_body">Cette sauvegarde est chiffrée. Saisissez le mot de passe de sauvegarde avec lequel elle a été créée.</string>
     <string name="import_protected_open">Ouvrir</string>
+    <string name="names_in_callctrl">Afficher les noms privés dans CallCtrl</string>
+    <string name="names_in_callctrl_sub">CallCtrl peut demander à qui appartient un numéro et affiche le nom, y compris sur l’écran de verrouillage pendant un appel. Il ne peut pas lister vos contacts privés, et aucune autre appli n’obtient de réponse.</string>
 </resources>

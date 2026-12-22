@@ -109,6 +109,9 @@ private fun ListGroup(settings: AppSettings, set: ((AppSettings) -> AppSettings)
         GroupSwitch(stringResource(R.string.tap_to_call), stringResource(R.string.tap_to_call_sub), settings.tapToCall, Icons.Outlined.Call) { on ->
             set { it.copy(tapToCall = on) }
         }
+        GroupSwitch(stringResource(R.string.names_in_callctrl), stringResource(R.string.names_in_callctrl_sub), settings.namesInCallCtrl, Icons.Outlined.Lock) { on ->
+            set { it.copy(namesInCallCtrl = on) }
+        }
     }
 }
 

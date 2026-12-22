@@ -11,6 +11,12 @@ class ContactCtrlApp : Application() {
     lateinit var container: AppContainer
         private set
 
+    /** For a question from another app that arrives while this one is still starting. */
+    suspend fun awaitContainer(): AppContainer {
+        while (!::container.isInitialized) kotlinx.coroutines.delay(20)
+        return container
+    }
+
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)

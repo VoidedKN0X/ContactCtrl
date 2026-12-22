@@ -310,7 +310,7 @@
     <string name="private_new">New private contact</string>
     <string name="private_edit">Edit private contact</string>
     <string name="private_empty">No private contacts</string>
-    <string name="private_empty_body">Private contacts stay inside ContactCtrl, encrypted. Other apps can\'t see them: your dialler, messengers and backups won\'t show their names. Tap + to add one, or use Make private on a contact\'s page.</string>
+    <string name="private_empty_body">Private contacts stay inside ContactCtrl, encrypted. Other apps can\'t see them: your dialler, messengers and backups won\'t show their names. Only CallCtrl can show them, if you turn that on in Settings. Tap + to add one, or use Make private on a contact\'s page.</string>
     <string name="private_unreadable">Private contacts can\'t be opened</string>
     <string name="private_unreadable_body">The key that encrypts them isn\'t available on this phone any more (for example after restoring the phone from another one), or the file is damaged. ContactCtrl leaves the file exactly as it is and changes nothing.</string>
     <string name="private_save_failed">Couldn\'t save the private contact. Nothing is saved unencrypted.</string>
@@ -373,4 +373,6 @@
     <string name="import_protected_title">Protected backup</string>
     <string name="import_protected_body">This backup is encrypted. Type the backup password it was made with.</string>
     <string name="import_protected_open">Open</string>
+    <string name="names_in_callctrl">Show private names in CallCtrl</string>
+    <string name="names_in_callctrl_sub">CallCtrl can ask whose number is calling and shows the name, also on the lock screen during a call. It can\'t list your private contacts, and no other app gets an answer.</string>
 </resources>
