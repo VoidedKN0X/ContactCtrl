@@ -34,6 +34,9 @@ class AppContainer(val context: Context) {
     /** Private contacts: encrypted, inside ContactCtrl only. */
     val privateContacts = com.vknxworks.contactctrl.data.contacts.PrivateContactsStore(context, appScope, dataKeys)
 
+    /** The scheduled backup's password, encrypted with the data key. */
+    val backupPassword = com.vknxworks.contactctrl.background.BackupPassword(context.filesDir, dataKeys)
+
     /** Merging and separating duplicates, and the "not duplicates" answers. */
     val merger by lazy { com.vknxworks.contactctrl.data.duplicates.Merger(context, appScope) }
 
@@ -41,7 +44,7 @@ class AppContainer(val context: Context) {
     val pending = MutableStateFlow<Launch?>(null)
 
     /** The .vcf link ImportActivity just checked and handed to MainActivity; the only one it will import. */
-    @Volatile var pendingImport: android.net.Uri? = null
+    @Volatile var pendingImport: List<android.net.Uri>? = null
 
     /** Fields another app filled in, for the edit screen ("Add to contacts"). */
     var prefill: ContactDraft? = null
@@ -64,6 +67,8 @@ class AppContainer(val context: Context) {
      */
     suspend fun forgetEverything() {
         settings.update { AppSettings() }
+        // The scheduled backup is off again with the settings; its password goes too.
+        withContext(Dispatchers.IO) { backupPassword.clear() }
         vault.disable()
         AppLock.markUnlocked()
     }

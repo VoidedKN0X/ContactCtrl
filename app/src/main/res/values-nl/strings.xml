@@ -114,6 +114,7 @@
     <string name="pick_phone">Kies een telefoonnummer</string>
     <string name="pick_email">Kies een e-mailadres</string>
     <string name="pick_address">Kies een adres</string>
+    <string name="import_share_label">Importeren in ContactCtrl</string>
     <string name="import_title">Contacten importeren</string>
     <string name="import_failed">Dit bestand kon niet gelezen worden</string>
     <string name="import_none">Geen contacten gevonden in dit bestand</string>
@@ -271,7 +272,7 @@
     <string name="backup_never">Nog geen back-up</string>
     <string name="backup_last">Laatste back-up: %1$s</string>
     <string name="backup_last_failed">De laatste back-up is mislukt. Kijk of de map nog bestaat, of kies hem opnieuw.</string>
-    <string name="backup_footer">Loopt als de batterij niet bijna leeg is, dus het kan even duren. Het bestand is niet versleuteld, net als een export: kies een map die alleen jij kunt bereiken. Alleen back-upbestanden die ContactCtrl zelf maakte (contactctrl-backup-…) worden verwijderd om het gekozen aantal te houden. Privécontacten zitten er niet in.</string>
+    <string name="backup_footer">Loopt wanneer de batterij niet bijna leeg is, dus het kan even wachten. Met een wachtwoord zijn de back-ups versleutelde bestanden (….vcf.enc) die alleen ContactCtrl opent, met dat wachtwoord: Instellingen, ‘Importeren uit een .vcf-bestand’. Zonder wachtwoord zijn het gewone .vcf-bestanden die iedereen kan lezen. Alleen back-upbestanden die ContactCtrl zelf maakte (contactctrl-backup-…) worden verwijderd om het gekozen aantal te behouden. Privécontacten zitten er niet in.</string>
     <string name="tab_private">Privé</string>
     <string name="private_new">Nieuw privécontact</string>
     <string name="private_edit">Privécontact bewerken</string>
@@ -382,4 +383,25 @@
     </plurals>
     <!-- Easter eggs -->
     <string name="egg_its_you">Ja, dat ben jij 👋</string>
+    <string name="protect_password">Wachtwoord</string>
+    <string name="protect_password_repeat">Hetzelfde wachtwoord nog eens</string>
+    <string name="protect_password_short">Gebruik minstens 8 tekens</string>
+    <string name="protect_password_mismatch">De wachtwoorden komen niet overeen</string>
+    <string name="protect_plain">Zonder wachtwoord</string>
+    <string name="protect_plain_title">Onbeveiligd bewaren?</string>
+    <string name="protect_wrong_password">Verkeerd wachtwoord</string>
+    <string name="protect_damaged">Dit bestand is beschadigd of onvolledig</string>
+    <string name="protect_working">Openen…</string>
+    <string name="backup_password">Back-upwachtwoord</string>
+    <string name="backup_password_on">Back-ups worden versleuteld met je wachtwoord</string>
+    <string name="backup_password_off">Niet beveiligd: iedereen die de map kan openen, kan je contacten lezen. Tik om een wachtwoord in te stellen</string>
+    <string name="backup_password_title">Beveilig je back-ups</string>
+    <string name="backup_password_body">Kies een wachtwoord, minstens 8 tekens. Elke back-up wordt ermee versleuteld. Schrijf het op: zonder kan een back-up niet geopend worden, ook niet door jou. ContactCtrl bewaart het wachtwoord versleuteld op deze telefoon, zodat back-ups vanzelf kunnen lopen.</string>
+    <string name="backup_password_change_body">Kies een nieuw wachtwoord, minstens 8 tekens. Back-ups die vanaf nu gemaakt worden, gebruiken het; de bestanden die je al hebt, houden het wachtwoord waarmee ze gemaakt zijn. Schrijf het op: zonder kan een back-up niet geopend worden.</string>
+    <string name="backup_password_save">Bewaren</string>
+    <string name="backup_password_failed">Het wachtwoord kon niet bewaard worden. Er is niets veranderd.</string>
+    <string name="backup_plain_body">Back-ups worden gewone .vcf-bestanden: iedereen die de map kan openen, of een kopie van een bestand krijgt, kan al je contacten lezen. Andere apps kunnen zo\'n bestand ook openen.</string>
+    <string name="import_protected_title">Beveiligde back-up</string>
+    <string name="import_protected_body">Deze back-up is versleuteld. Typ het back-upwachtwoord waarmee hij gemaakt is.</string>
+    <string name="import_protected_open">Openen</string>
 </resources>

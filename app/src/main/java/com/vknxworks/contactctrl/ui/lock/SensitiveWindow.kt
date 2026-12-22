@@ -8,7 +8,9 @@ import android.view.ViewParent
 import android.view.Window
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
 import java.util.WeakHashMap
@@ -51,6 +53,28 @@ object SensitiveWindow {
                 if (c[1] > 0) View.ACCESSIBILITY_DATA_SENSITIVE_YES else View.ACCESSIBILITY_DATA_SENSITIVE_AUTO,
             )
         }
+    }
+}
+
+/**
+ * Screens that are kept out of screenshots, screen recordings and casts whatever "Hide in screenshots" says:
+ * the private contacts (their list, a private contact, and editing one). A count rather than a flag, so two
+ * such screens overlapping during a transition can't clear it early.
+ */
+object ScreenPrivacy {
+    var forced by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+
+    internal fun acquire() { forced++ }
+    internal fun release() { forced = (forced - 1).coerceAtLeast(0) }
+}
+
+/** Keeps the screen out of screenshots for as long as the calling screen is shown. */
+@Composable
+fun SecureScreen() {
+    DisposableEffect(Unit) {
+        ScreenPrivacy.acquire()
+        onDispose { ScreenPrivacy.release() }
     }
 }
 

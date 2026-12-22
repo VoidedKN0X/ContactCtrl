@@ -10,6 +10,8 @@ import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
 import com.vknxworks.contactctrl.container
+import com.vknxworks.contactctrl.data.crypto.ProtectedFile
+import com.vknxworks.contactctrl.data.crypto.ProtectingOutputStream
 import com.vknxworks.contactctrl.ui.common.hasPermission
 import com.vknxworks.contactctrl.ui.contacts.writeVCards
 import kotlinx.coroutines.CoroutineScope
@@ -22,8 +24,12 @@ import java.time.format.DateTimeFormatter
 /**
  * The scheduled .vcf backup: every contact in one file in the folder you picked, daily or weekly. Android's job
  * scheduler runs it when the battery isn't low (it may wait a while for that) and keeps it through restarts.
- * Only files this backup made itself (named `contactctrl-backup-….vcf`) are ever deleted, to keep the number
- * you chose; nothing else in the folder is touched.
+ * Only files this backup made itself (named `contactctrl-backup-….vcf` or `….vcf.enc`) are ever deleted, to keep
+ * the number you chose; nothing else in the folder is touched.
+ *
+ * With a backup password ([BackupPassword]) the file is written password-protected ([ProtectedFile], `.vcf.enc`),
+ * and Settings > Import opens it again with that password. Without one it is an ordinary .vcf, as before. A
+ * password that is set but can't be read makes the backup fail: it never falls back to an unprotected file.
  */
 object BackupScheduler {
     private const val JOB_ID = 4101
@@ -66,9 +72,21 @@ object BackupScheduler {
             while (cur.moveToNext()) cur.getString(0)?.let { keys += it }
         }
         val dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
-        val name = PREFIX + LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm")) + ".vcf"
-        val file = DocumentsContract.createDocument(resolver, dir, "text/x-vcard", name) ?: return false
-        val written = runCatching { resolver.openOutputStream(file, "wt")?.use { writeVCards(context, keys, it) } ?: -1 }.getOrDefault(-1)
+        val password = when (val p = context.container.backupPassword.read()) {
+            BackupPassword.State.None -> null
+            is BackupPassword.State.Set -> p.password
+            BackupPassword.State.Unreadable -> return false
+        }
+        val stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd-HHmm"))
+        val name = PREFIX + stamp + ".vcf" + if (password != null) ProtectedFile.EXTENSION else ""
+        val mime = if (password != null) "application/octet-stream" else "text/x-vcard"
+        val file = DocumentsContract.createDocument(resolver, dir, mime, name) ?: return false
+        val written = runCatching {
+            resolver.openOutputStream(file, "wt")?.let { raw ->
+                (if (password != null) ProtectingOutputStream(raw, password) else raw).use { writeVCards(context, keys, it) }
+            } ?: -1
+        }.getOrDefault(-1)
+        password?.fill('\u0000')
         if (written < 0 || (written == 0 && keys.isNotEmpty())) {
             // A half-written file of our own from this very run: remove it so it isn't mistaken for a backup.
             runCatching { DocumentsContract.deleteDocument(resolver, file) }
@@ -98,7 +116,7 @@ object BackupScheduler {
     }
 
     private const val PREFIX = "contactctrl-backup-"
-    private val NAME = Regex("^contactctrl-backup-\\d{4}-\\d{2}-\\d{2}-\\d{4}( \\(\\d+\\))?\\.vcf$")
+    internal val NAME = Regex("^contactctrl-backup-\\d{4}-\\d{2}-\\d{2}-\\d{4}( \\(\\d+\\))?\\.vcf(( \\(\\d+\\))?\\.enc)?$")
 }
 
 /** Runs the scheduled backup. */

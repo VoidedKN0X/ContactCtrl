@@ -25,7 +25,8 @@ sealed interface Launch {
     data class Insert(val draft: ContactDraft) : Launch
     data class InsertOrEdit(val draft: ContactDraft) : Launch
     data class ShowOrCreate(val value: String, val isEmail: Boolean, val draft: ContactDraft) : Launch
-    data class Import(val uri: Uri) : Launch
+    /** A .vcf file to import; [more] holds the others when several were shared at once. */
+    data class Import(val uri: Uri, val more: List<Uri> = emptyList()) : Launch
 
     companion object {
         fun from(intent: Intent?): Launch? {

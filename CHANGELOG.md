@@ -4,6 +4,24 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.13.0 (2026-12-22)
+
+Checked on a spare test phone with made-up contacts before this release was published.
+
+### Added
+- **Password-protected scheduled backups.** Turning on the scheduled backup now asks for a backup password first. Each backup is then an encrypted `.vcf.enc` file that nobody can open without that password; **Import from a .vcf file** opens it again and asks for the password. You can still choose an ordinary .vcf file instead: ContactCtrl then tells you first that anyone who gets the file can read it. A backup you set up in an earlier version keeps writing ordinary .vcf files until you set a password; Settings shows that it isn't protected.
+- **Import contacts that another app shares.** Share one or several .vcf files from a messenger or a file manager to ContactCtrl: it shows what is in them and imports nothing until you tap Import.
+- **Tapping the tab you are already on goes back to the top** of that list (Contacts, Favourites and Private).
+
+### Changed
+- **Private contacts are never in screenshots, screen recordings or casts,** whatever "Hide in screenshots" is set to: their list, a private contact's page and editing one.
+- **The keyboard is asked not to learn** what you type in the app (names, numbers, notes and passwords).
+- **Turning the phone keeps the page you were on.** On wide screens the app used to go back to the first page when it changed between the tab bar and the side rail.
+
+### Security
+- The birthday reminder only reacts to the system messages it is registered for (restart, app update, clock change) and to its own daily alarm; anything else is ignored.
+- Releases are now signed with APK Signature Scheme v3 as well as v2, with the same key, so they install over earlier versions as before. Every build also checks the app's permissions against a fixed list, checks its libraries for known vulnerabilities and checks that the app writes nothing to the system log.
+
 ## v0.12.2 (2026-12-16)
 
 Checked on a spare test phone with a debug build and made-up contacts before this release was published: the contact list, a contact's page and editing, favourites, private contacts, Back, the app being closed by Android in the background, large text and display size, landscape, light theme and every language.

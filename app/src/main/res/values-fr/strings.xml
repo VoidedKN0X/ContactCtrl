@@ -129,6 +129,7 @@
     <string name="pick_address">Choisir une adresse</string>
 
     <!-- Import / export -->
+    <string name="import_share_label">Importer dans ContactCtrl</string>
     <string name="import_title">Importer des contacts</string>
     <string name="import_failed">Impossible de lire ce fichier</string>
     <string name="import_none">Aucun contact trouvé dans ce fichier</string>
@@ -303,7 +304,7 @@
     <string name="backup_never">Aucune sauvegarde pour l\'instant</string>
     <string name="backup_last">Dernière sauvegarde : %1$s</string>
     <string name="backup_last_failed">La dernière sauvegarde a échoué. Vérifiez que le dossier existe toujours, ou choisissez-le à nouveau.</string>
-    <string name="backup_footer">S\'exécute quand la batterie n\'est pas faible, cela peut donc prendre un peu de temps. Le fichier n\'est pas chiffré, comme un export : choisissez un dossier auquel vous seul avez accès. Seuls les fichiers de sauvegarde créés par ContactCtrl (contactctrl-backup-…) sont supprimés pour garder le nombre choisi. Les contacts privés n\'y figurent pas.</string>
+    <string name="backup_footer">S\'exécute quand la batterie n\'est pas faible, il peut donc attendre un peu. Avec un mot de passe, les sauvegardes sont des fichiers chiffrés (….vcf.enc) que seul ContactCtrl ouvre, avec ce mot de passe : Réglages, « Importer un fichier .vcf ». Sans mot de passe, ce sont des fichiers .vcf ordinaires que tout le monde peut lire. Seuls les fichiers de sauvegarde créés par ContactCtrl (contactctrl-backup-…) sont supprimés pour garder le nombre choisi. Les contacts privés n\'y figurent pas.</string>
 
     <!-- Private contacts -->
     <string name="tab_private">Privés</string>
@@ -353,4 +354,25 @@
     </plurals>
     <!-- Easter eggs -->
     <string name="egg_its_you">Oui, c\'est vous 👋</string>
+    <string name="protect_password">Mot de passe</string>
+    <string name="protect_password_repeat">Même mot de passe à nouveau</string>
+    <string name="protect_password_short">Utilisez au moins 8 caractères</string>
+    <string name="protect_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="protect_plain">Sans mot de passe</string>
+    <string name="protect_plain_title">Enregistrer sans protection ?</string>
+    <string name="protect_wrong_password">Mot de passe incorrect</string>
+    <string name="protect_damaged">Ce fichier est endommagé ou incomplet</string>
+    <string name="protect_working">Ouverture…</string>
+    <string name="backup_password">Mot de passe de sauvegarde</string>
+    <string name="backup_password_on">Les sauvegardes sont chiffrées avec votre mot de passe</string>
+    <string name="backup_password_off">Non protégé : toute personne pouvant ouvrir le dossier peut lire vos contacts. Touchez pour définir un mot de passe</string>
+    <string name="backup_password_title">Protégez vos sauvegardes</string>
+    <string name="backup_password_body">Choisissez un mot de passe, au moins 8 caractères. Chaque sauvegarde est chiffrée avec lui. Notez-le : sans lui, une sauvegarde ne peut pas être ouverte, même par vous. ContactCtrl conserve le mot de passe chiffré sur ce téléphone pour que les sauvegardes se fassent toutes seules.</string>
+    <string name="backup_password_change_body">Choisissez un nouveau mot de passe, au moins 8 caractères. Les sauvegardes faites désormais l\'utilisent ; les fichiers que vous avez déjà gardent le mot de passe avec lequel ils ont été créés. Notez-le : sans lui, une sauvegarde ne peut pas être ouverte.</string>
+    <string name="backup_password_save">Enregistrer</string>
+    <string name="backup_password_failed">Impossible d\'enregistrer le mot de passe. Rien n\'a été modifié.</string>
+    <string name="backup_plain_body">Les sauvegardes seront des fichiers .vcf ordinaires : toute personne pouvant ouvrir le dossier, ou obtenant une copie d\'un fichier, peut lire tous vos contacts. D\'autres applications peuvent aussi ouvrir un tel fichier.</string>
+    <string name="import_protected_title">Sauvegarde protégée</string>
+    <string name="import_protected_body">Cette sauvegarde est chiffrée. Saisissez le mot de passe de sauvegarde avec lequel elle a été créée.</string>
+    <string name="import_protected_open">Ouvrir</string>
 </resources>

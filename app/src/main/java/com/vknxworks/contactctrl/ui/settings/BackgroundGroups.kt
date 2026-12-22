@@ -29,6 +29,11 @@ import com.vknxworks.contactctrl.container
 import com.vknxworks.contactctrl.data.settings.AppSettings
 import com.vknxworks.contactctrl.data.settings.BackupEvery
 import com.vknxworks.contactctrl.ui.common.hasPermission
+import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.LockOpen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.vknxworks.contactctrl.ui.components.ConfirmDialog
+import com.vknxworks.contactctrl.ui.components.NewPasswordDialog
 import com.vknxworks.contactctrl.ui.components.Group
 import com.vknxworks.contactctrl.ui.components.GroupChoice
 import com.vknxworks.contactctrl.ui.components.GroupRow
@@ -85,6 +90,10 @@ fun BackupGroup(settings: AppSettings) {
     val context = LocalContext.current
     val c = context.container
     var running by remember { mutableStateOf(false) }
+    val protected by c.backupPassword.isSet.collectAsStateWithLifecycle()
+    // The password dialog: for a first set-up (then the folder is asked next), or from the Password row.
+    var askPassword by remember { mutableStateOf<PasswordAsk?>(null) }
+    var confirmPlain by remember { mutableStateOf<PasswordAsk?>(null) }
     fun save(t: (AppSettings) -> AppSettings) {
         c.appScope.launch {
             c.settings.update(t)
@@ -115,9 +124,21 @@ fun BackupGroup(settings: AppSettings) {
     }
     Group(stringResource(R.string.group_backup), footer = stringResource(R.string.backup_footer)) {
         GroupSwitch(stringResource(R.string.backup_scheduled), stringResource(R.string.backup_scheduled_sub), settings.backupOn, Icons.Outlined.Backup) { on ->
-            if (on && settings.backupFolder.isEmpty()) pickFolder() else save { it.copy(backupOn = on) }
+            when {
+                // A first set-up: the password comes first (protected is the default), then the folder.
+                on && settings.backupFolder.isEmpty() && !protected -> askPassword = PasswordAsk.SETUP
+                on && settings.backupFolder.isEmpty() -> pickFolder()
+                else -> save { it.copy(backupOn = on) }
+            }
         }
         if (settings.backupOn) {
+            GroupRow(
+                stringResource(R.string.backup_password),
+                stringResource(if (protected) R.string.backup_password_on else R.string.backup_password_off),
+                icon = if (protected) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
+                showChevron = true,
+                onClick = { askPassword = PasswordAsk.CHANGE },
+            )
             GroupRow(stringResource(R.string.backup_folder), folderName ?: stringResource(R.string.backup_folder_none), icon = Icons.Outlined.Folder, showChevron = true, onClick = ::pickFolder)
             GroupChoice(
                 stringResource(R.string.backup_every),
@@ -154,4 +175,41 @@ fun BackupGroup(settings: AppSettings) {
             )
         }
     }
+    askPassword?.let { ask ->
+        NewPasswordDialog(
+            title = stringResource(R.string.backup_password_title),
+            body = stringResource(if (ask == PasswordAsk.CHANGE && protected) R.string.backup_password_change_body else R.string.backup_password_body),
+            confirm = stringResource(R.string.backup_password_save),
+            onDismiss = { askPassword = null },
+            plainLabel = stringResource(R.string.protect_plain),
+            onPlain = { askPassword = null; confirmPlain = ask },
+        ) { pw ->
+            askPassword = null
+            c.appScope.launch {
+                val ok = withContext(Dispatchers.IO) { c.backupPassword.set(pw) }
+                pw.fill('\u0000')
+                withContext(Dispatchers.Main) {
+                    if (!ok) Toast.makeText(context, context.getString(R.string.backup_password_failed), Toast.LENGTH_LONG).show()
+                    else if (ask == PasswordAsk.SETUP) pickFolder()
+                }
+            }
+        }
+    }
+    confirmPlain?.let { ask ->
+        ConfirmDialog(
+            title = stringResource(R.string.protect_plain_title),
+            body = stringResource(R.string.backup_plain_body),
+            confirm = stringResource(R.string.protect_plain),
+            onDismiss = { confirmPlain = null },
+        ) {
+            confirmPlain = null
+            c.appScope.launch {
+                withContext(Dispatchers.IO) { c.backupPassword.clear() }
+                withContext(Dispatchers.Main) { if (ask == PasswordAsk.SETUP) pickFolder() }
+            }
+        }
+    }
 }
+
+/** Why the backup password is being asked. */
+private enum class PasswordAsk { SETUP, CHANGE }

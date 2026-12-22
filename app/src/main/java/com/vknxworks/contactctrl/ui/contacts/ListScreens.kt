@@ -160,6 +160,7 @@ fun ContactsScreen() {
     val groups = remember(shown, settings.sortBy) { shown.groupBy { it.section(settings) } }
     val selecting = selected.isNotEmpty()
     val listState = rememberLazyListState()
+    com.vknxworks.contactctrl.ui.nav.ScrollToTopOnReselect(com.vknxworks.contactctrl.ui.nav.ContactsRoute, listState)
 
     BackHandler(enabled = selecting) { selected = emptySet() }
     BackHandler(enabled = !selecting && query.isNotEmpty()) { query = "" }
@@ -280,12 +281,14 @@ fun FavouritesScreen() {
     val all by c.contacts.contacts.collectAsStateWithLifecycle()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     val favourites = remember(all, settings.sortBy) { all.filter { it.starred }.sortedFor(settings) }
+    val favState = rememberLazyListState()
+    com.vknxworks.contactctrl.ui.nav.ScrollToTopOnReselect(com.vknxworks.contactctrl.ui.nav.FavouritesRoute, favState)
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         TabTitle(stringResource(R.string.tab_favourites))
         if (favourites.isEmpty()) {
             MessageView(Icons.Outlined.StarBorder, stringResource(R.string.fav_empty), stringResource(R.string.fav_empty_body))
         } else {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+            LazyColumn(Modifier.fillMaxSize(), state = favState, contentPadding = PaddingValues(bottom = 24.dp)) {
                 items(favourites, key = { it.id }, contentType = { "contact" }) { contact ->
                     ContactRow(contact, settings, selected = false, selecting = false,
                         onClick = { nav.navigate(DetailRoute(contact.id, contact.lookupKey)) }, onLongClick = null)

@@ -36,12 +36,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun take(intent: Intent?) {
-        // A .vcf file handed over by ImportActivity (after Android checked the sender could read it).
+        // The .vcf file (or files) handed over by ImportActivity (after Android checked the sender could read it).
         val expected = container.pendingImport
-        val shared = intent?.clipData?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.uri
-        if (expected != null && shared == expected) {
+        val shared = intent?.clipData?.let { clip -> (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri } }
+        if (!expected.isNullOrEmpty() && shared == expected) {
             container.pendingImport = null
-            container.pending.value = Launch.Import(expected)
+            container.pending.value = Launch.Import(expected.first(), expected.drop(1))
             return
         }
         Launch.from(intent)?.let { container.pending.value = it }
@@ -78,8 +78,8 @@ fun CtrlWindow(activity: ComponentActivity, content: @Composable () -> Unit) {
     val loaded by c.settings.loaded.collectAsStateWithLifecycle()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     // "Hide in screenshots": FLAG_SECURE (also blanks the Recents preview). Always on while a lock or PIN screen
-    // shows, and until the saved settings are known.
-    val secure = !loaded || settings.hideScreenshots || lockCovering(c.vault)
+    // or the private contacts show, and until the saved settings are known.
+    val secure = !loaded || settings.hideScreenshots || lockCovering(c.vault) || com.vknxworks.contactctrl.ui.lock.ScreenPrivacy.forced > 0
     // "Hide in recent apps": a blank Recents card. Always with the app lock on.
     val blankRecents = settings.hideRecents || c.vault.enabled
     LaunchedEffect(secure, blankRecents) {

@@ -94,6 +94,15 @@
                 <data android:mimeType="text/vcard" />
                 <data android:mimeType="text/directory" />
             </intent-filter>
+            <!-- A contact (or several) shared from a messenger or a file manager. -->
+            <intent-filter android:label="@string/import_share_label">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/x-vcard" />
+                <data android:mimeType="text/vcard" />
+                <data android:mimeType="text/directory" />
+            </intent-filter>
         </activity>
 
         <!-- "Add to contacts" and "Edit contact" from other apps. A normal (not single-task) activity, so the app

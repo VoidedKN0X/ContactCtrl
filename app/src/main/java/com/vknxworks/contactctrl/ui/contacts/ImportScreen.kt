@@ -1,5 +1,9 @@
 package com.vknxworks.contactctrl.ui.contacts
 
+import com.vknxworks.contactctrl.data.crypto.ProtectedFile
+import com.vknxworks.contactctrl.data.crypto.ProtectedFileException
+import com.vknxworks.contactctrl.data.crypto.ProtectedProblem
+import com.vknxworks.contactctrl.ui.components.EnterPasswordDialog
 import androidx.compose.material.icons.outlined.SimCard
 import com.vknxworks.contactctrl.data.contacts.SimContacts
 
@@ -58,6 +62,13 @@ import kotlinx.coroutines.launch
 /** Imports the contacts in a .vcf file, after showing what's in it. */
 @Composable
 fun ImportScreen(uriString: String) {
+    // Another file opened while this screen is showing starts afresh: nothing of the earlier file stays (its
+    // contacts, an open password question).
+    androidx.compose.runtime.key(uriString) { ImportContent(uriString) }
+}
+
+@Composable
+private fun ImportContent(uriString: String) {
     val context = LocalContext.current
     val c = context.container
     val nav = LocalNavigator.current
@@ -72,18 +83,68 @@ fun ImportScreen(uriString: String) {
     var skipped by remember { mutableIntStateOf(0) }
     var progress by remember { mutableIntStateOf(0) }
 
+    // A password-protected backup (.vcf.enc): its bytes wait here until the password is given.
+    var protectedFile by remember { mutableStateOf<ByteArray?>(null) }
+    var passwordError by remember { mutableStateOf<String?>(null) }
+    var opening by remember { mutableStateOf(false) }
+
     LaunchedEffect(uriString) {
         runCatching {
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 if (uriString == SimContacts.SOURCE) SimContacts.read(context.contentResolver)
-                else VCard.read(context.contentResolver, Uri.parse(uriString))
+                else {
+                    // One file, or several shared at once (one link per line).
+                    val links = uriString.split('\n').filter { it.isNotBlank() }
+                    val first = VCard.readBytes(context.contentResolver, Uri.parse(links.first()))
+                    if (links.size == 1 && ProtectedFile.isProtected(first)) {
+                        protectedFile = first
+                        null
+                    } else {
+                        val all = ArrayList<ContactDraft>()
+                        links.forEachIndexed { i, link ->
+                            val bytes = if (i == 0) first else VCard.readBytes(context.contentResolver, Uri.parse(link))
+                            // A protected backup opens on its own (it needs its password), not in a batch.
+                            if (!ProtectedFile.isProtected(bytes)) all += VCard.parse(String(bytes, Charsets.UTF_8))
+                        }
+                        all
+                    }
+                }
             }
         }
-            .onSuccess { cards = it }
+            .onSuccess { if (it != null) cards = it }
             .onFailure { error = it.message ?: it.javaClass.simpleName }
         accounts = c.contacts.saveAccounts()
         val saved = c.settings.settings.value.defaultAccount
         account = accounts.firstOrNull { "${it.type}\u0000${it.name}" == saved } ?: accounts.first()
+    }
+
+    protectedFile?.let { file ->
+        EnterPasswordDialog(
+            title = stringResource(R.string.import_protected_title),
+            body = stringResource(R.string.import_protected_body),
+            confirm = stringResource(R.string.import_protected_open),
+            error = passwordError,
+            busy = opening,
+            onDismiss = { protectedFile = null; nav.back() },
+        ) { pw ->
+            opening = true
+            passwordError = null
+            scope.launch {
+                val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+                    runCatching { VCard.parse(String(ProtectedFile.open(file, pw), Charsets.UTF_8)) }
+                }
+                pw.fill('\u0000')
+                opening = false
+                val opened = result.getOrNull()
+                if (opened != null) {
+                    protectedFile = null
+                    cards = opened
+                } else {
+                    val problem = (result.exceptionOrNull() as? ProtectedFileException)?.problem
+                    passwordError = context.getString(if (problem == ProtectedProblem.WRONG_PASSWORD) R.string.protect_wrong_password else R.string.protect_damaged)
+                }
+            }
+        }
     }
 
     Column(Modifier.fillMaxSize()) {

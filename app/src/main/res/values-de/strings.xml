@@ -129,6 +129,7 @@
     <string name="pick_address">Adresse auswählen</string>
 
     <!-- Import / export -->
+    <string name="import_share_label">In ContactCtrl importieren</string>
     <string name="import_title">Kontakte importieren</string>
     <string name="import_failed">Diese Datei konnte nicht gelesen werden</string>
     <string name="import_none">Keine Kontakte in dieser Datei gefunden</string>
@@ -303,7 +304,7 @@
     <string name="backup_never">Noch keine Sicherung</string>
     <string name="backup_last">Letzte Sicherung: %1$s</string>
     <string name="backup_last_failed">Die letzte Sicherung ist fehlgeschlagen. Prüfe, ob der Ordner noch existiert, oder wähle ihn erneut.</string>
-    <string name="backup_footer">Läuft, wenn der Akku nicht schwach ist, kann also etwas warten. Die Datei ist wie ein Export nicht verschlüsselt: Wähle einen Ordner, auf den nur du zugreifen kannst. Nur Sicherungsdateien, die ContactCtrl selbst erstellt hat (contactctrl-backup-…), werden gelöscht, um die gewählte Anzahl zu behalten. Private Kontakte sind nicht enthalten.</string>
+    <string name="backup_footer">Läuft, wenn der Akku nicht fast leer ist, es kann also etwas warten. Mit Passwort sind die Sicherungen verschlüsselte Dateien (….vcf.enc), die nur ContactCtrl öffnet, mit diesem Passwort: Einstellungen, „Aus einer .vcf-Datei importieren“. Ohne Passwort sind es gewöhnliche .vcf-Dateien, die jeder lesen kann. Nur Sicherungsdateien, die ContactCtrl selbst erstellt hat (contactctrl-backup-…), werden gelöscht, um die gewählte Anzahl zu behalten. Private Kontakte sind nicht enthalten.</string>
 
     <!-- Private contacts -->
     <string name="tab_private">Privat</string>
@@ -352,4 +353,25 @@
     </plurals>
     <!-- Easter eggs -->
     <string name="egg_its_you">Ja, das bist du 👋</string>
+    <string name="protect_password">Passwort</string>
+    <string name="protect_password_repeat">Dasselbe Passwort noch einmal</string>
+    <string name="protect_password_short">Verwende mindestens 8 Zeichen</string>
+    <string name="protect_password_mismatch">Die Passwörter stimmen nicht überein</string>
+    <string name="protect_plain">Ohne Passwort</string>
+    <string name="protect_plain_title">Ungeschützt speichern?</string>
+    <string name="protect_wrong_password">Falsches Passwort</string>
+    <string name="protect_damaged">Diese Datei ist beschädigt oder unvollständig</string>
+    <string name="protect_working">Wird geöffnet…</string>
+    <string name="backup_password">Sicherungspasswort</string>
+    <string name="backup_password_on">Sicherungen werden mit deinem Passwort verschlüsselt</string>
+    <string name="backup_password_off">Nicht geschützt: Jeder, der den Ordner öffnen kann, kann deine Kontakte lesen. Tippe, um ein Passwort festzulegen</string>
+    <string name="backup_password_title">Schütze deine Sicherungen</string>
+    <string name="backup_password_body">Wähle ein Passwort, mindestens 8 Zeichen. Jede Sicherung wird damit verschlüsselt. Schreib es auf: Ohne es kann eine Sicherung nicht geöffnet werden, auch nicht von dir. ContactCtrl bewahrt das Passwort verschlüsselt auf diesem Smartphone auf, damit Sicherungen von selbst laufen können.</string>
+    <string name="backup_password_change_body">Wähle ein neues Passwort, mindestens 8 Zeichen. Ab jetzt erstellte Sicherungen verwenden es; die Dateien, die du schon hast, behalten das Passwort, mit dem sie erstellt wurden. Schreib es auf: Ohne es kann eine Sicherung nicht geöffnet werden.</string>
+    <string name="backup_password_save">Speichern</string>
+    <string name="backup_password_failed">Das Passwort konnte nicht gespeichert werden. Es wurde nichts geändert.</string>
+    <string name="backup_plain_body">Sicherungen werden gewöhnliche .vcf-Dateien: Jeder, der den Ordner öffnen kann oder eine Kopie einer Datei bekommt, kann alle deine Kontakte lesen. Auch andere Apps können eine solche Datei öffnen.</string>
+    <string name="import_protected_title">Geschützte Sicherung</string>
+    <string name="import_protected_body">Diese Sicherung ist verschlüsselt. Gib das Sicherungspasswort ein, mit dem sie erstellt wurde.</string>
+    <string name="import_protected_open">Öffnen</string>
 </resources>

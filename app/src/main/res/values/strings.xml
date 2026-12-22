@@ -128,6 +128,7 @@
     <string name="pick_address">Choose an address</string>
 
     <!-- Import / export -->
+    <string name="import_share_label">Import into ContactCtrl</string>
     <string name="import_title">Import contacts</string>
     <string name="import_failed">Couldn\'t read this file</string>
     <string name="import_none">No contacts found in this file</string>
@@ -302,7 +303,7 @@
     <string name="backup_never">No backup yet</string>
     <string name="backup_last">Last backup: %1$s</string>
     <string name="backup_last_failed">The last backup failed. Check that the folder still exists, or pick it again.</string>
-    <string name="backup_footer">Runs when the battery isn\'t low, so it may wait a bit. The file isn\'t encrypted, like an export: pick a folder only you can reach. Only backup files ContactCtrl made itself (contactctrl-backup-…) are deleted to keep the number you chose. Private contacts aren\'t in it.</string>
+    <string name="backup_footer">Runs when the battery isn\'t low, so it may wait a bit. With a password the backups are encrypted files (….vcf.enc) that only ContactCtrl opens, with that password: Settings, “Import from a .vcf file”. Without one they are ordinary .vcf files anyone can read. Only backup files ContactCtrl made itself (contactctrl-backup-…) are deleted to keep the number you chose. Private contacts aren\'t in it.</string>
 
     <!-- Private contacts -->
     <string name="tab_private">Private</string>
@@ -351,4 +352,25 @@
     </plurals>
     <!-- Easter eggs -->
     <string name="egg_its_you">Yes, that\'s you 👋</string>
+    <string name="protect_password">Password</string>
+    <string name="protect_password_repeat">Same password again</string>
+    <string name="protect_password_short">Use at least 8 characters</string>
+    <string name="protect_password_mismatch">The passwords don\'t match</string>
+    <string name="protect_plain">Without a password</string>
+    <string name="protect_plain_title">Save it unprotected?</string>
+    <string name="protect_wrong_password">Wrong password</string>
+    <string name="protect_damaged">This file is damaged or incomplete</string>
+    <string name="protect_working">Opening…</string>
+    <string name="backup_password">Backup password</string>
+    <string name="backup_password_on">Backups are encrypted with your password</string>
+    <string name="backup_password_off">Not protected: anyone who can open the folder can read your contacts. Tap to set a password</string>
+    <string name="backup_password_title">Protect your backups</string>
+    <string name="backup_password_body">Choose a password, at least 8 characters. Every backup is encrypted with it. Write it down: without it a backup can\'t be opened, not even by you. ContactCtrl keeps the password encrypted on this phone so backups can run on their own.</string>
+    <string name="backup_password_change_body">Choose a new password, at least 8 characters. Backups made from now on use it; the files you already have keep the password they were made with. Write it down: without it a backup can\'t be opened.</string>
+    <string name="backup_password_save">Save</string>
+    <string name="backup_password_failed">Couldn\'t save the password. Nothing was changed.</string>
+    <string name="backup_plain_body">Backups will be ordinary .vcf files: anyone who can open the folder, or gets a copy of a file, can read all your contacts. Other apps can open such a file too.</string>
+    <string name="import_protected_title">Protected backup</string>
+    <string name="import_protected_body">This backup is encrypted. Type the backup password it was made with.</string>
+    <string name="import_protected_open">Open</string>
 </resources>

@@ -31,7 +31,7 @@ import java.time.ZonedDateTime
  */
 object BirthdayReminders {
     private const val CHANNEL = "birthdays"
-    private const val ACTION = "com.vknxworks.contactctrl.BIRTHDAYS"
+    internal const val ACTION = "com.vknxworks.contactctrl.BIRTHDAYS"
     private const val WINDOW_MS = 60 * 60_000L
 
     /** Sets (or cancels) the next daily check to match the settings. */
@@ -113,10 +113,13 @@ object BirthdayReminders {
 /** The daily birthday alarm, and setting it again after a restart or a clock change. */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // Only the broadcasts this receiver is registered for do anything; whatever else arrives is ignored.
+        val action = intent.action
+        if (action != BirthdayReminders.ACTION && action !in SYSTEM_ACTIONS) return
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                if (intent.action == "com.vknxworks.contactctrl.BIRTHDAYS" && context.container.settings.current().birthdayReminders) {
+                if (action == BirthdayReminders.ACTION && context.container.settings.current().birthdayReminders) {
                     BirthdayReminders.notifyToday(context)
                 }
                 BirthdayReminders.schedule(context)
@@ -126,5 +129,14 @@ class ReminderReceiver : BroadcastReceiver() {
                 pending.finish()
             }
         }
+    }
+
+    private companion object {
+        val SYSTEM_ACTIONS = setOf(
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+        )
     }
 }

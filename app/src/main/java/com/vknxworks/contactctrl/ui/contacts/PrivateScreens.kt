@@ -83,12 +83,15 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun PrivateScreen() {
+    com.vknxworks.contactctrl.ui.lock.SecureScreen()
     val c = LocalContext.current.container
     val nav = LocalNavigator.current
     val state by c.privateContacts.state.collectAsStateWithLifecycle()
     val settings by c.settings.settings.collectAsStateWithLifecycle()
     var query by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Unit) { c.privateContacts.load() }
+    val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    com.vknxworks.contactctrl.ui.nav.ScrollToTopOnReselect(com.vknxworks.contactctrl.ui.nav.PrivateRoute, listState)
     val ready = state as? PrivateContactsStore.State.Ready
     val all = remember(ready) { ready?.contacts.orEmpty().map { it.summary() }.sortedFor(settings) }
     val shown = remember(all, query) { if (query.isBlank()) all else ContactSummary.Query.of(query).let { q -> all.filter { it.matches(q) } } }
@@ -110,7 +113,7 @@ fun PrivateScreen() {
                 if (shown.isEmpty()) {
                     MessageView(Icons.Outlined.Search, stringResource(R.string.search_none, query.trim()))
                 } else {
-                    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+                    LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
                         items(shown, key = { it.lookupKey }, contentType = { "contact" }) { contact ->
                             ContactRow(contact, settings, selected = false, selecting = false,
                                 onClick = { nav.navigate(PrivateDetailRoute(contact.lookupKey)) }, onLongClick = null)
@@ -125,6 +128,7 @@ fun PrivateScreen() {
 
 @Composable
 fun PrivateDetailScreen(id: String) {
+    com.vknxworks.contactctrl.ui.lock.SecureScreen()
     val context = LocalContext.current
     val c = context.container
     val nav = LocalNavigator.current

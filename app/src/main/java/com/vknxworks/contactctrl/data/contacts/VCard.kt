@@ -27,7 +27,12 @@ object VCard {
     private const val MAX_BYTES = 64L * 1024 * 1024
 
     suspend fun read(resolver: ContentResolver, uri: Uri): List<ContactDraft> = withContext(Dispatchers.IO) {
-        val bytes = resolver.openInputStream(uri)?.use { input ->
+        parse(String(readBytes(resolver, uri), Charsets.UTF_8))
+    }
+
+    /** The file's bytes (a .vcf, or a password-protected backup), refusing anything over [MAX_BYTES]. */
+    suspend fun readBytes(resolver: ContentResolver, uri: Uri): ByteArray = withContext(Dispatchers.IO) {
+        resolver.openInputStream(uri)?.use { input ->
             val out = ByteArrayOutputStream()
             val buf = ByteArray(64 * 1024)
             var total = 0L
@@ -40,7 +45,6 @@ object VCard {
             }
             out.toByteArray()
         } ?: error("Can't open the file")
-        parse(String(bytes, Charsets.UTF_8))
     }
 
     fun parse(text: String): List<ContactDraft> {

@@ -122,6 +122,8 @@ import java.time.ZoneOffset
  */
 @Composable
 fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = false, privateId: String = "") {
+    // A private contact is never in screenshots, recordings or casts.
+    if (privateMode) com.vknxworks.contactctrl.ui.lock.SecureScreen()
     val context = LocalContext.current
     val c = context.container
     val nav = LocalNavigator.current
