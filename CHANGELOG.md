@@ -4,6 +4,16 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.1 (2026-12-23)
+
+Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up private contact: both questions, Cancel, the largest text, erasing everything and starting again. The link with a phone's screen lock only has automatic tests; it was not tried on a phone.
+
+### Fixed
+- **"Forgot PIN?" can no longer be passed with a screen lock somebody else just set.** Whoever held a phone without a screen lock could set one and then use it to turn the app lock off, with your private contacts still there. The app lock is now linked to the screen lock the phone has while you enter the app PIN. Removing that screen lock breaks the link; changing it doesn't.
+- **Without such a link, the app lock can only go together with everything it protects.** ContactCtrl first says exactly what is erased and what stays, asks twice, and then lets Android clear its storage, so nothing can stay behind halfway. Nothing is ever erased by itself.
+
+Already using the app lock? The link is made the next time you unlock with your PIN. Resetting asks for the phone's PIN, pattern or password; a fingerprint isn't enough.
+
 ## v0.14.0 (2026-12-22)
 
 Checked on a phone before this release was published: with test builds of both apps: a private contact was made, its number showed the name in CallCtrl's Recents only with the setting on, also with ContactCtrl closed, and another app that asked got nothing; the settings page in four languages, light and dark, with large text and in landscape. Not checked: a real incoming call, and the two released apps together (they recognise each other by the certificates of their releases, which test builds don't have).

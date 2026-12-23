@@ -4,10 +4,12 @@ import android.content.Context
 import com.vknxworks.contactctrl.data.contacts.ContactDraft
 import com.vknxworks.contactctrl.data.contacts.ContactWriter
 import com.vknxworks.contactctrl.data.contacts.ContactsRepository
+import com.vknxworks.contactctrl.data.lock.LockReset
 import com.vknxworks.contactctrl.data.lock.LockVault
 import com.vknxworks.contactctrl.data.settings.AppSettings
 import com.vknxworks.contactctrl.data.settings.SettingsRepository
 import com.vknxworks.contactctrl.ui.lock.AppLock
+import java.io.File
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -15,7 +17,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
 
 /** Manual dependency container; one per process. */
 class AppContainer(val context: Context) {
@@ -62,15 +63,25 @@ class AppContainer(val context: Context) {
     }
 
     /**
-     * "Forgot PIN?": the PIN can't be recovered. Your contacts belong to the phone (every app and account shares
-     * them), so they are left alone; ContactCtrl's own settings are reset and the lock turned off.
+     * "Forgot PIN?", after the screen lock linked to the app lock was entered (without it the lock screen only
+     * offers to erase everything). The PIN can't be recovered. Your contacts belong to the phone (every app and account shares
+     * them), so they are left alone, and so are private contacts; ContactCtrl's own settings are reset and the lock turned off.
+     * With [LockReset.ERASE], Android clears all of it. Runs to the end, also when the screen goes ([LockReset]).
      */
-    suspend fun forgetEverything() {
-        settings.update { AppSettings() }
-        // The scheduled backup is off again with the settings; its password goes too.
-        withContext(Dispatchers.IO) { backupPassword.clear() }
-        vault.disable()
-        AppLock.markUnlocked()
+    fun resetLock(what: String) {
+        appScope.launch {
+            val ok = LockReset.run(vault, what, { LockReset.eraseApp(context) }) {
+                settings.update { AppSettings() }
+                // The scheduled backup is off again with the settings; its password goes too.
+                withContext(Dispatchers.IO) { backupPassword.clear() }
+            }
+            if (!ok) LockReset.tellFailed(context) else if (what != LockReset.ERASE) AppLock.markUnlocked()
+        }
+    }
+
+    /** At the start: a reset that was cut off goes on where it was, before anything is shown. */
+    fun finishReset() {
+        vault.unfinishedReset?.let(::resetLock)
     }
 
     fun onLocked() {

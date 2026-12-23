@@ -20,6 +20,7 @@ class ContactCtrlApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.finishReset()
         // Birthday reminders and the scheduled backup are set again at every start (an alarm doesn't survive
         // being force-stopped).
         container.appScope.launch {

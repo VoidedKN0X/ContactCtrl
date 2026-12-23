@@ -5,7 +5,13 @@
     <string name="app_lock_subtitle">Vraag een app-pincode (en eventueel je vingerafdruk) bij het openen van ContactCtrl</string>
     <string name="app_lock_footer">ContactCtrl werkt volledig offline: geen internettoestemming, geen analytics, geen tracking. Je contacten blijven in de eigen contactenopslag van je telefoon en in de accounts die je koos.</string>
     <string name="lock_prompt_subtitle">Je contacten</string>
-    <string name="lock_forgot_body">De pincode kan niet teruggehaald worden. ContactCtrl zet zijn eigen instellingen terug en zet de app-vergrendeling uit. Je contacten worden niet verwijderd. Heeft je telefoon een schermvergrendeling, dan bevestig je eerst daarmee.</string>
+    <string name="lock_forgot_body">De pincode kan niet teruggehaald worden. Bevestig met de pincode, het patroon of het wachtwoord van je telefoon om de app-vergrendeling uit te zetten. Je contacten blijven, ook de privécontacten; de eigen instellingen van ContactCtrl worden gereset.</string>
+    <string name="lock_erase_body">De pincode kan niet teruggehaald worden, en de schermvergrendeling van deze telefoon kan niet bevestigen dat jij het bent: die was er niet toen je de pincode het laatst invoerde, of is sindsdien verwijderd. De app-vergrendeling kan dan alleen weg samen met alles wat ContactCtrl bewaart:\n\n• je privécontacten\n• het wachtwoord van de geplande back-up\n• de instellingen van ContactCtrl\n\nJe gewone contacten horen bij de telefoon en blijven: andere apps kunnen ze ook lezen. Back-ups en bestanden die je elders bewaarde, blijven ook.</string>
+    <string name="lock_erase_continue">Doorgaan</string>
+    <string name="lock_erase_sure_title">Definitief wissen?</string>
+    <string name="lock_erase_sure_body">Dit kan niet ongedaan gemaakt worden. ContactCtrl sluit en begint alsof het net geïnstalleerd is.</string>
+    <string name="lock_erase_confirm">Alles wissen</string>
+    <string name="lock_erase_failed">Android heeft niets gewist. Probeer het opnieuw, of wis de opslag van ContactCtrl in de instellingen van Android.</string>
     <string name="lock_reset_prompt_title">App-vergrendeling van ContactCtrl terugzetten</string>
     <string name="lock_reset_prompt_subtitle">Bevestig met de schermvergrendeling van je telefoon dat jij het bent</string>
     <string name="lock_reset_prompt_failed">De schermvergrendeling kon niet getoond worden</string>

@@ -6,7 +6,13 @@
     <string name="app_lock_subtitle">Beim Öffnen von ContactCtrl nach einer App-PIN fragen (und optional nach deinem Fingerabdruck)</string>
     <string name="app_lock_footer">ContactCtrl funktioniert komplett offline: keine Internetberechtigung, keine Analyse, kein Tracking. Deine Kontakte bleiben im Kontaktspeicher deines Smartphones und in den Konten, die du gewählt hast.</string>
     <string name="lock_prompt_subtitle">Deine Kontakte</string>
-    <string name="lock_forgot_body">Die PIN kann nicht wiederhergestellt werden. ContactCtrl setzt seine eigenen Einstellungen zurück und schaltet die App-Sperre aus. Deine Kontakte werden nicht gelöscht. Wenn dein Smartphone eine Displaysperre hat, bestätigst du zuerst damit.</string>
+    <string name="lock_forgot_body">Die PIN kann nicht wiederhergestellt werden. Bestätige mit PIN, Muster oder Passwort deines Smartphones, um die App-Sperre auszuschalten. Deine Kontakte bleiben, auch die privaten; die eigenen Einstellungen von ContactCtrl werden zurückgesetzt.</string>
+    <string name="lock_erase_body">Die PIN kann nicht wiederhergestellt werden, und die Displaysperre dieses Smartphones kann nicht bestätigen, dass du es bist: Sie war noch nicht da, als du die PIN zuletzt eingegeben hast, oder wurde seitdem entfernt. Die App-Sperre lässt sich dann nur zusammen mit allem entfernen, was ContactCtrl aufbewahrt:\n\n• deine privaten Kontakte\n• das Passwort der geplanten Sicherung\n• die Einstellungen von ContactCtrl\n\nDeine normalen Kontakte gehören zum Smartphone und bleiben: Andere Apps können sie ebenfalls lesen. Auch Sicherungen und Dateien, die du anderswo gespeichert hast, bleiben.</string>
+    <string name="lock_erase_continue">Weiter</string>
+    <string name="lock_erase_sure_title">Endgültig löschen?</string>
+    <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. ContactCtrl schließt sich und startet wie frisch installiert.</string>
+    <string name="lock_erase_confirm">Alles löschen</string>
+    <string name="lock_erase_failed">Android hat nichts gelöscht. Versuche es erneut oder lösche den Speicher von ContactCtrl in den Android-Einstellungen.</string>
     <string name="lock_reset_prompt_title">App-Sperre von ContactCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Displaysperre konnte nicht angezeigt werden</string>

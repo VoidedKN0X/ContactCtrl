@@ -6,7 +6,13 @@
     <string name="app_lock_subtitle">Demander un code (et éventuellement votre empreinte) à l\'ouverture de ContactCtrl</string>
     <string name="app_lock_footer">ContactCtrl fonctionne entièrement hors ligne : pas d\'autorisation Internet, pas d\'analyse, pas de pistage. Vos contacts restent dans le stockage de contacts de votre téléphone et dans les comptes que vous avez choisis.</string>
     <string name="lock_prompt_subtitle">Vos contacts</string>
-    <string name="lock_forgot_body">Le code ne peut pas être récupéré. ContactCtrl réinitialise ses propres paramètres et désactive le verrouillage. Vos contacts ne sont pas supprimés. Si votre téléphone a un verrouillage d\'écran, vous confirmerez d\'abord avec celui-ci.</string>
+    <string name="lock_forgot_body">Le code ne peut pas être récupéré. Confirmez avec le code PIN, le schéma ou le mot de passe de votre téléphone pour désactiver le verrouillage. Vos contacts restent, y compris les contacts privés ; les paramètres de ContactCtrl sont réinitialisés.</string>
+    <string name="lock_erase_body">Le code ne peut pas être récupéré, et le verrouillage d\'écran de ce téléphone ne peut pas confirmer votre identité : il n\'existait pas quand vous avez saisi le code pour la dernière fois, ou il a été supprimé depuis. Le verrouillage de l\'appli ne peut alors disparaître qu\'avec tout ce que ContactCtrl conserve :\n\n• vos contacts privés\n• le mot de passe de la sauvegarde planifiée\n• les paramètres de ContactCtrl\n\nVos contacts ordinaires appartiennent au téléphone et restent : d\'autres applis peuvent aussi les lire. Les sauvegardes et fichiers enregistrés ailleurs restent aussi.</string>
+    <string name="lock_erase_continue">Continuer</string>
+    <string name="lock_erase_sure_title">Effacer définitivement ?</string>
+    <string name="lock_erase_sure_body">C\'est irréversible. ContactCtrl se ferme et redémarre comme après l\'installation.</string>
+    <string name="lock_erase_confirm">Tout effacer</string>
+    <string name="lock_erase_failed">Android n\'a rien effacé. Réessayez, ou effacez le stockage de ContactCtrl dans les paramètres Android.</string>
     <string name="lock_reset_prompt_title">Réinitialiser le verrouillage de ContactCtrl</string>
     <string name="lock_reset_prompt_subtitle">Utilisez le verrouillage d\'écran de votre téléphone pour confirmer votre identité</string>
     <string name="lock_reset_prompt_failed">Impossible d\'afficher le verrouillage d\'écran</string>
