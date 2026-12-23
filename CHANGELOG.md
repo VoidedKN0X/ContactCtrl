@@ -22,7 +22,7 @@ Checked on a phone before this release was published: with test builds of both a
 - **Show private names in CallCtrl** (Settings, off until you turn it on): CallCtrl can ask whose number is calling and shows the private contact's name, also on the lock screen during a call. It can only ask about one number at a time, never for a list, and ContactCtrl answers no other app. Needs CallCtrl 0.15.0 or newer.
 
 ### Changed
-- **The blur behind the tab bar costs far less.** The bar draws its own copy of what is behind it, only when that changes. It looks the same.
+- **The blur behind the tab bar** is the app's own code now, drawn only when what's behind it changes, instead of a library's. It looks the same.
 - **The glowing ring** no longer needs a blur in every frame, and stays round in landscape.
 - **Switches in Settings** have the same icon tile as the other rows.
 
