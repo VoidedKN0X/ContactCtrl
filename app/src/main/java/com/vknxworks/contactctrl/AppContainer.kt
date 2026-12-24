@@ -33,10 +33,12 @@ class AppContainer(val context: Context) {
     )
 
     /** Private contacts: encrypted, inside ContactCtrl only. */
-    val privateContacts = com.vknxworks.contactctrl.data.contacts.PrivateContactsStore(context, appScope, dataKeys)
+    val privateContacts = com.vknxworks.contactctrl.data.contacts.PrivateContactsStore(
+        context.filesDir, appScope, dataKeys, onChanged = { com.vknxworks.contactctrl.data.contacts.PrivateNamesProvider.changed(context) },
+    )
 
     /** The scheduled backup's password, encrypted with the data key. */
-    val backupPassword = com.vknxworks.contactctrl.background.BackupPassword(context.filesDir, dataKeys)
+    val backupPassword = com.vknxworks.contactctrl.background.BackupPassword(context.filesDir, dataKeys, com.vknxworks.contactctrl.background.RememberedInPrefs(context))
 
     /** Merging and separating duplicates, and the "not duplicates" answers. */
     val merger by lazy { com.vknxworks.contactctrl.data.duplicates.Merger(context, appScope) }

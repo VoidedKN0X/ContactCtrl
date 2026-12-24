@@ -105,6 +105,7 @@ import com.vknxworks.contactctrl.ui.lock.AppLock
 import com.vknxworks.contactctrl.ui.lock.findActivity
 import com.vknxworks.contactctrl.ui.nav.DetailRoute
 import com.vknxworks.contactctrl.ui.nav.LocalNavigator
+import com.vknxworks.contactctrl.ui.nav.rememberEditorPage
 import com.vknxworks.contactctrl.ui.theme.CtrlColors
 import com.vknxworks.contactctrl.ui.theme.CtrlShapes
 import com.vknxworks.contactctrl.ui.theme.Gutter
@@ -115,6 +116,16 @@ import java.io.ByteArrayOutputStream
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+
+/** What an editor page holds; it stays while another page lies on top. */
+private class Editing {
+    var original by mutableStateOf<ContactDetail?>(null)
+    var start by mutableStateOf<ContactDraft?>(null)
+    var draft by mutableStateOf(ContactDraft())
+    var accounts by mutableStateOf(listOf(SaveAccount(null, null)))
+    var account by mutableStateOf(SaveAccount(null, null))
+    var moreName by mutableStateOf(false)
+}
 
 /**
  * Adding or editing a contact. id -1 is a new contact. Rows stored by an account that doesn't sync changes back
@@ -129,19 +140,23 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val isNew = if (privateMode) privateId.isEmpty() else id < 0
-    var original by remember { mutableStateOf<ContactDetail?>(null) }
-    var start by remember { mutableStateOf<ContactDraft?>(null) }
-    var draft by remember { mutableStateOf(ContactDraft()) }
+    val page = rememberEditorPage()
+    val editing = remember(page) { page.keep("contact") { Editing() } }
+    var original by editing::original
+    var start by editing::start
+    var draft by editing::draft
     var loadFailed by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
-    var accounts by remember { mutableStateOf(listOf(SaveAccount(null, null))) }
-    var account by remember { mutableStateOf(SaveAccount(null, null)) }
+    var accounts by editing::accounts
+    var account by editing::account
     var confirmDiscard by remember { mutableStateOf(false) }
     var photoMenu by remember { mutableStateOf(false) }
-    var moreName by remember { mutableStateOf(false) }
+    var moreName by editing::moreName
     val editActivity = context.findActivity() as? EditActivity
 
     LaunchedEffect(id, key) {
+        // Back from a page that lay on top: what you typed is still there.
+        if (start != null) return@LaunchedEffect
         if (privateMode) {
             // A private contact: no accounts, no photo, kept encrypted inside ContactCtrl.
             c.privateContacts.load()
@@ -157,12 +172,12 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
         }
         if (isNew) {
             val fromApp = if (prefill) c.prefill.also { c.prefill = null } else null
-            val d = fromApp ?: ContactDraft()
+            val d = fromApp ?: draft
             draft = d
-            start = ContactDraft()
             accounts = c.contacts.saveAccounts()
             val saved = c.settings.settings.value.defaultAccount
             account = accounts.firstOrNull { "${it.type}\u0000${it.name}" == saved } ?: accounts.first()
+            start = ContactDraft()
             if (!d.name.isBlank && (d.name.prefix + d.name.middle + d.name.suffix).isNotBlank()) moreName = true
         } else {
             val o = c.contacts.detail(id, key)
@@ -190,7 +205,10 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
 
     val changed = start != null && draft != start
     /** Cancel: back to the previous screen (or, opened by another app, back to that app). */
-    fun leave() = nav.back()
+    fun leave() {
+        page.forget()
+        nav.back()
+    }
     BackHandler(enabled = changed && !saving) { confirmDiscard = true }
 
     val photoPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
@@ -216,6 +234,7 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
                 if (saved == null) {
                     Toast.makeText(context, context.getString(R.string.private_save_failed), Toast.LENGTH_LONG).show()
                 } else {
+                    page.forget()
                     nav.back()
                     if (isNew) nav.navigate(PrivateDetailRoute(saved))
                 }
@@ -237,6 +256,7 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
             saving = false
             when (result) {
                 is ContactWriter.Result.Saved -> {
+                    page.forget()
                     o?.photoUri?.let(::dropPhoto)
                     c.contacts.refreshNow()
                     if (editActivity != null) {

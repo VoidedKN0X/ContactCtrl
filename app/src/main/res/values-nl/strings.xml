@@ -285,7 +285,7 @@
     <string name="private_empty">Geen privécontacten</string>
     <string name="private_empty_body">Privécontacten blijven in ContactCtrl, versleuteld. Andere apps zien ze niet: je telefoon-app, messengers en back-ups tonen hun namen niet. Alleen CallCtrl kan ze tonen, als je dat in Instellingen aanzet. Tik op + om er een toe te voegen, of gebruik Privé maken op de pagina van een contact.</string>
     <string name="private_unreadable">Privécontacten kunnen niet geopend worden</string>
-    <string name="private_unreadable_body">De sleutel die ze versleutelt is niet meer beschikbaar op deze telefoon (bijvoorbeeld na het terugzetten van de telefoon vanaf een andere), of het bestand is beschadigd. ContactCtrl laat het bestand precies zoals het is en verandert niets.</string>
+    <string name="private_unreadable_body">Ze staan versleuteld op deze telefoon, en de beveiligde opslag van de telefoon geeft de sleutel niet die ze opent. Dat kan na een update van de telefoon gebeuren. Er is niets verwijderd of veranderd, en ContactCtrl blijft het proberen. De telefoon opnieuw opstarten kan helpen.</string>
     <string name="private_save_failed">Het privécontact kon niet bewaard worden. Er wordt niets onversleuteld bewaard.</string>
     <string name="private_detail_footer">Privé: alleen in ContactCtrl, versleuteld op deze telefoon. Andere apps zien dit contact niet.</string>
     <string name="private_move_in">Privé maken</string>
@@ -412,4 +412,21 @@
     <string name="import_protected_open">Openen</string>
     <string name="names_in_callctrl">Privénamen tonen in CallCtrl</string>
     <string name="names_in_callctrl_sub">CallCtrl kan vragen van wie een nummer is en toont de naam, ook op het vergrendelscherm tijdens een oproep. Het kan je privécontacten niet opsommen, en geen enkele andere app krijgt antwoord.</string>
+    <string name="lock_key_lost">Je pincode is niet fout: deze telefoon kan de beveiligde sleutel erachter niet meer gebruiken. Dat kan na een update van de telefoon gebeuren. Er is niets verwijderd.</string>
+    <string name="lock_key_lost_fingerprint">Ontgrendel met je vingerafdruk en kies daarna opnieuw een pincode. Het mag dezelfde zijn.</string>
+    <string name="lock_key_lost_forgot">Een latere update van de telefoon kan de sleutel terugbrengen. Zonder sleutel kom je er alleen in met \"Pincode vergeten?\". Daar staat eerst wat je zou verliezen.</string>
+    <string name="lock_key_still_lost">De sleutel is nog altijd niet bruikbaar.</string>
+    <string name="lock_lost_fingerprint_changed">Er is een vingerafdruk toegevoegd of verwijderd op deze telefoon, dus de vingerafdruk kan de vergrendeling ook niet openen.</string>
+    <string name="lock_lost_fingerprint_failed">Je vingerafdruk kon de vergrendeling niet openen. Er is niets veranderd. Probeer het opnieuw, of herstart eerst de telefoon.</string>
+    <string name="lock_no_answer">De beveiligde opslag van de telefoon antwoordde niet, dus je pincode kon niet worden gecontroleerd. Dit telt niet als een foute poging. Probeer het zo meteen opnieuw. Blijft dit gebeuren, start de telefoon dan opnieuw op.</string>
+    <string name="lock_renew_intro">De vingerafdruk heeft de vergrendeling geopend en er is niets verloren. Kies een pincode van minstens %1$d cijfers; dezelfde als voorheen mag.</string>
+    <string name="lock_renew_title">Kies je pincode opnieuw</string>
+    <string name="lock_try_again">Opnieuw proberen</string>
+    <string name="lock_try_pin">Toch de pincode invoeren</string>
+    <string name="lock_cancel">Annuleren</string>
+    <string name="private_start_empty">Leeg beginnen</string>
+    <string name="private_start_empty_title">Beginnen zonder je privécontacten?</string>
+    <string name="private_start_empty_body">Doe dit alleen als opnieuw proberen niet helpt. De privécontacten die niet open kunnen, blijven bewaard op deze telefoon, worden niet verwijderd en komen vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update ze openen, en van privécontacten is er geen back-up. Je gewone contacten blijven zoals ze zijn.</string>
+    <string name="private_start_empty_failed">Dat is niet gelukt. Er is niets veranderd. Probeer het later opnieuw.</string>
+    <string name="backup_password_unreadable">Het bewaarde wachtwoord kan niet geopend worden, dus er wordt geen back-up gemaakt. Stel opnieuw een wachtwoord in, of wacht: ContactCtrl probeert het bij de volgende back-up opnieuw</string>
 </resources>

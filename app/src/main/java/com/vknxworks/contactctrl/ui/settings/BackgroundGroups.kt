@@ -91,6 +91,11 @@ fun BackupGroup(settings: AppSettings) {
     val c = context.container
     var running by remember { mutableStateOf(false) }
     val protected by c.backupPassword.isSet.collectAsStateWithLifecycle()
+    val passwordUnreadable by c.backupPassword.unreadable.collectAsStateWithLifecycle()
+    androidx.compose.runtime.LaunchedEffect(protected) {
+        // Asked now, not only when a backup is due.
+        if (protected) withContext(Dispatchers.IO) { (c.backupPassword.read() as? com.vknxworks.contactctrl.background.BackupPassword.State.Set)?.password?.fill('\u0000') }
+    }
     // The password dialog: for a first set-up (then the folder is asked next), or from the Password row.
     var askPassword by remember { mutableStateOf<PasswordAsk?>(null) }
     var confirmPlain by remember { mutableStateOf<PasswordAsk?>(null) }
@@ -134,7 +139,7 @@ fun BackupGroup(settings: AppSettings) {
         if (settings.backupOn) {
             GroupRow(
                 stringResource(R.string.backup_password),
-                stringResource(if (protected) R.string.backup_password_on else R.string.backup_password_off),
+                stringResource(if (passwordUnreadable) R.string.backup_password_unreadable else if (protected) R.string.backup_password_on else R.string.backup_password_off),
                 icon = if (protected) Icons.Outlined.Lock else Icons.Outlined.LockOpen,
                 showChevron = true,
                 onClick = { askPassword = PasswordAsk.CHANGE },
@@ -154,7 +159,7 @@ fun BackupGroup(settings: AppSettings) {
             ) { n -> save { it.copy(backupKeep = n) } }
             val last = when {
                 running -> stringResource(R.string.backup_running)
-                settings.lastBackupFailed -> stringResource(R.string.backup_last_failed)
+                settings.lastBackupFailed -> stringResource(if (passwordUnreadable) R.string.backup_password_unreadable else R.string.backup_last_failed)
                 settings.lastBackupAt > 0 -> stringResource(R.string.backup_last, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(settings.lastBackupAt)))
                 else -> stringResource(R.string.backup_never)
             }

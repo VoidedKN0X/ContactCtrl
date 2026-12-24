@@ -319,7 +319,7 @@
     <string name="private_empty">Aucun contact privé</string>
     <string name="private_empty_body">Les contacts privés restent dans ContactCtrl, chiffrés. Les autres applis ne les voient pas : votre appli Téléphone, vos messageries et vos sauvegardes n\'afficheront pas leurs noms. Seul CallCtrl peut les afficher, si vous l’activez dans les paramètres. Appuyez sur + pour en ajouter un, ou utilisez Rendre privé sur la page d\'un contact.</string>
     <string name="private_unreadable">Impossible d\'ouvrir les contacts privés</string>
-    <string name="private_unreadable_body">La clé qui les chiffre n\'est plus disponible sur ce téléphone (par exemple après une restauration depuis un autre téléphone), ou le fichier est endommagé. ContactCtrl laisse le fichier exactement tel quel et ne modifie rien.</string>
+    <string name="private_unreadable_body">Ils sont chiffrés sur ce téléphone, et le stockage sécurisé du téléphone ne donne pas la clé qui les ouvre. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé ni modifié, et ContactCtrl continue d\'essayer. Redémarrer le téléphone peut aider.</string>
     <string name="private_save_failed">Impossible d\'enregistrer le contact privé. Rien n\'est enregistré sans chiffrement.</string>
     <string name="private_detail_footer">Privé : gardé uniquement dans ContactCtrl, chiffré sur ce téléphone. Les autres applis ne voient pas ce contact.</string>
     <string name="private_move_in">Rendre privé</string>
@@ -383,4 +383,21 @@
     <string name="import_protected_open">Ouvrir</string>
     <string name="names_in_callctrl">Afficher les noms privés dans CallCtrl</string>
     <string name="names_in_callctrl_sub">CallCtrl peut demander à qui appartient un numéro et affiche le nom, y compris sur l’écran de verrouillage pendant un appel. Il ne peut pas lister vos contacts privés, et aucune autre appli n’obtient de réponse.</string>
+    <string name="lock_key_lost">Votre code PIN n\'est pas faux : ce téléphone ne peut plus utiliser la clé sécurisée qui se trouve derrière. Cela peut arriver après une mise à jour du téléphone. Rien n\'a été supprimé.</string>
+    <string name="lock_key_lost_fingerprint">Déverrouillez avec votre empreinte, puis choisissez à nouveau un code PIN. Il peut être le même.</string>
+    <string name="lock_key_lost_forgot">Une prochaine mise à jour du téléphone peut rétablir la clé. Sans elle, le seul moyen d\'entrer est \"Code PIN oublié ?\", qui indique d\'abord ce qui serait perdu.</string>
+    <string name="lock_key_still_lost">La clé est toujours inutilisable.</string>
+    <string name="lock_lost_fingerprint_changed">Une empreinte a été ajoutée ou supprimée sur ce téléphone, l\'empreinte ne peut donc pas non plus ouvrir le verrouillage.</string>
+    <string name="lock_lost_fingerprint_failed">Votre empreinte n\'a pas pu ouvrir le verrouillage. Rien n\'a été modifié. Réessayez, ou redémarrez d\'abord le téléphone.</string>
+    <string name="lock_no_answer">Le stockage sécurisé du téléphone n\'a pas répondu, votre code PIN n\'a donc pas pu être vérifié. Cela ne compte pas comme une erreur. Réessayez dans un instant. Si cela se reproduit, redémarrez le téléphone.</string>
+    <string name="lock_renew_intro">L\'empreinte a ouvert le verrouillage et rien n\'est perdu. Choisissez un code PIN d\'au moins %1$d chiffres ; le même qu\'avant convient.</string>
+    <string name="lock_renew_title">Choisissez à nouveau votre code PIN</string>
+    <string name="lock_try_again">Réessayer</string>
+    <string name="lock_try_pin">Saisir quand même le code PIN</string>
+    <string name="lock_cancel">Annuler</string>
+    <string name="private_start_empty">Repartir de zéro</string>
+    <string name="private_start_empty_title">Repartir sans vos contacts privés ?</string>
+    <string name="private_start_empty_body">À faire seulement si réessayer n\'aide pas. Les contacts privés qui ne s\'ouvrent pas restent sur ce téléphone, ne sont pas supprimés et reviennent tout seuls si la clé fonctionne à nouveau un jour. Sans la clé, aucune mise à jour de l\'app ne peut les ouvrir, et il n\'existe pas de sauvegarde des contacts privés. Vos contacts ordinaires ne sont pas concernés.</string>
+    <string name="private_start_empty_failed">Cela n\'a pas fonctionné. Rien n\'a été modifié. Réessayez plus tard.</string>
+    <string name="backup_password_unreadable">Le mot de passe enregistré ne s\'ouvre pas, aucune sauvegarde n\'est donc faite. Définissez à nouveau un mot de passe, ou attendez : ContactCtrl réessaie à la prochaine sauvegarde</string>
 </resources>

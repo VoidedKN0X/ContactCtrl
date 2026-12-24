@@ -318,7 +318,7 @@
     <string name="private_empty">No private contacts</string>
     <string name="private_empty_body">Private contacts stay inside ContactCtrl, encrypted. Other apps can\'t see them: your dialler, messengers and backups won\'t show their names. Only CallCtrl can show them, if you turn that on in Settings. Tap + to add one, or use Make private on a contact\'s page.</string>
     <string name="private_unreadable">Private contacts can\'t be opened</string>
-    <string name="private_unreadable_body">The key that encrypts them isn\'t available on this phone any more (for example after restoring the phone from another one), or the file is damaged. ContactCtrl leaves the file exactly as it is and changes nothing.</string>
+    <string name="private_unreadable_body">They are encrypted on this phone, and the phone\'s secure storage doesn\'t give the key that opens them. That can happen after a phone update. Nothing was deleted or changed, and ContactCtrl keeps trying. Restarting the phone can help.</string>
     <string name="private_save_failed">Couldn\'t save the private contact. Nothing is saved unencrypted.</string>
     <string name="private_detail_footer">Private: kept only in ContactCtrl, encrypted on this phone. Other apps don\'t see this contact.</string>
     <string name="private_move_in">Make private</string>
@@ -381,4 +381,21 @@
     <string name="import_protected_open">Open</string>
     <string name="names_in_callctrl">Show private names in CallCtrl</string>
     <string name="names_in_callctrl_sub">CallCtrl can ask whose number is calling and shows the name, also on the lock screen during a call. It can\'t list your private contacts, and no other app gets an answer.</string>
+    <string name="lock_key_lost">Your PIN isn\'t wrong: this phone can\'t use the secure key behind it any more. That can happen after a phone update. Nothing was deleted.</string>
+    <string name="lock_key_lost_fingerprint">Unlock with your fingerprint, then choose a PIN again. It can be the same one.</string>
+    <string name="lock_key_lost_forgot">A later phone update may bring the key back. Without it, the only way in is \"Forgot PIN?\". It first says what would be lost.</string>
+    <string name="lock_key_still_lost">The key still can\'t be used.</string>
+    <string name="lock_lost_fingerprint_changed">A fingerprint was added or removed on this phone, so the fingerprint can\'t open the lock either.</string>
+    <string name="lock_lost_fingerprint_failed">Your fingerprint couldn\'t open the lock. Nothing was changed. Try again, or restart the phone first.</string>
+    <string name="lock_no_answer">The phone\'s secure storage didn\'t answer, so your PIN couldn\'t be checked. This doesn\'t count as a wrong try. Try again in a moment. If this keeps happening, restart the phone.</string>
+    <string name="lock_renew_intro">The fingerprint opened the lock and nothing was lost. Choose a PIN of at least %1$d digits; the same one as before is fine.</string>
+    <string name="lock_renew_title">Choose your PIN again</string>
+    <string name="lock_try_again">Try again</string>
+    <string name="lock_try_pin">Enter the PIN anyway</string>
+    <string name="lock_cancel">Cancel</string>
+    <string name="private_start_empty">Start empty</string>
+    <string name="private_start_empty_title">Start without your private contacts?</string>
+    <string name="private_start_empty_body">Only do this if trying again doesn\'t help. The private contacts that can\'t be opened are kept on this phone, not deleted, and come back by themselves if the key ever works again. Without the key, no app update can open them, and there is no backup of private contacts. Your ordinary contacts are not affected.</string>
+    <string name="private_start_empty_failed">That didn\'t work. Nothing was changed. Try again later.</string>
+    <string name="backup_password_unreadable">The saved password can\'t be opened, so no backup is made. Set a password again, or wait: ContactCtrl tries again at the next backup</string>
 </resources>

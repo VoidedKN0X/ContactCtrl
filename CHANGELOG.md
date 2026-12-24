@@ -4,6 +4,25 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.2 (2026-12-24)
+
+Some phones no longer give apps the keys they keep in the phone's separate security chip after a system update. ContactCtrl then called a right PIN wrong, and couldn't open your private contacts.
+
+Checked before this release was published, on a Samsung Galaxy S9 with made-up contacts and test builds shrunk like the released ones: updating from 0.14.1 with the app lock on, cut off at three moments, and opened again after that; with stand-ins for a busy, a lost and a returning key: the Private tab, "Start empty", both lists together again, and the way back in with a fingerprint (a stand-in too). A half filled contact stayed while turning the phone. Protecting backups with a password, a lost password file, and opening such a backup were done by hand. Not tried: a phone that really lost its keys, a real fingerprint, a reset with the phone's own screen lock, and contacts opened from another app (automatic tests only).
+
+### Fixed
+- **Private contacts that can't be opened are kept, and tried again by themselves.** ContactCtrl says so on the Private tab. "Start empty" is your own choice, not offered while the phone's secure storage is only busy unless trying again didn't help; it keeps the old ones on the phone, and they join the new ones if the key ever works again. Before, you couldn't add a private contact any more.
+- **Your PIN is no longer called wrong when the phone's key is the problem.** The lock screen says what is going on, such a try doesn't count, and after your fingerprint you choose a PIN again. Your private contacts stay.
+- **A scheduled backup says when its password can't be opened,** and you can set a password again. Protected backups also stay protected when the file with the saved password is gone: then no backup is made until you set a password again.
+- **A save that can't be put in its place no longer removes the copy that was there.**
+- **Contacts opened from other apps open again,** a number to add isn't lost, and a contact you are writing stays while another page lies on top.
+
+### Changed
+- Keys that still work move by themselves to new ones that aren't in the separate security chip, one step per start, and your PIN's the next time you enter it, so another system update can't lock them the same way.
+
+### Good to know
+- What was encrypted with a key the phone really lost can't be opened by any version of ContactCtrl. It is kept on the phone in case the key comes back. Your ordinary contacts were never affected.
+
 ## v0.14.1 (2026-12-23)
 
 Checked before this release was published: on a Samsung Galaxy S9 without a screen lock, with a made-up private contact: both questions, Cancel, the largest text, erasing everything and starting again. The link with a phone's screen lock only has automatic tests; it was not tried on a phone.

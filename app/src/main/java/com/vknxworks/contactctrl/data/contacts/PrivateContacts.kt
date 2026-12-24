@@ -1,10 +1,12 @@
 package com.vknxworks.contactctrl.data.contacts
 
-import android.content.Context
 import com.vknxworks.contactctrl.data.crypto.DataKeyStore
-import com.vknxworks.contactctrl.data.crypto.SealedFile
+import com.vknxworks.contactctrl.data.crypto.KeptFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -90,79 +92,109 @@ data class PrivateContact(
 @Serializable
 private data class PrivateFileV1(val version: Int = 1, val contacts: List<PrivateContact> = emptyList())
 
+private val privateJson = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+
+/** The file with the private contacts. One that opens again later joins what was saved since; what is there now wins. */
+internal fun privateFile(dir: File, keys: DataKeyStore) = KeptFile(
+    dir, PrivateContactsStore.FILE, keys, emptyList(),
+    decode = { privateJson.decodeFromString(PrivateFileV1.serializer(), it).contacts },
+    encode = { privateJson.encodeToString(PrivateFileV1.serializer(), PrivateFileV1(contacts = it)) },
+    merge = { now, older -> (now + older).distinctBy { it.id } },
+)
+
 /**
  * The private contacts, in one file in ContactCtrl's private folder, always encrypted with the app's data key
- * ([DataKeyStore] + [SealedFile], AES-256-GCM, key wrapped by the Android Keystore). Other apps can't read the
+ * ([DataKeyStore] + [KeptFile], AES-256-GCM, key wrapped by the Android Keystore). Other apps can't read the
  * folder, and Android's contacts storage never sees these contacts.
  *
- * Safety rules: nothing is ever written unencrypted (no key, no save); a file that exists but can't be opened
- * (the Keystore key is gone, the file is damaged) is never overwritten or deleted, and the store stays
- * read-only until that is sorted out.
+ * Safety rules: nothing is ever written unencrypted (no key, no save); a change only counts, and only shows, once it is
+ * on the disk (the phone's own copy of a contact is deleted after that); a file that exists but can't be opened (the
+ * Keystore key is gone, the file is damaged) is never overwritten or deleted. It is tried again by itself, and
+ * [startEmpty] keeps it aside.
  */
-class PrivateContactsStore(private val app: Context, private val scope: CoroutineScope, private val keys: DataKeyStore) {
+class PrivateContactsStore(
+    dir: File,
+    private val scope: CoroutineScope,
+    private val keys: DataKeyStore,
+    private val retries: List<Long> = listOf(300L, 1_000L, 4_000L, 15_000L, 60_000L, 300_000L),
+    /** Told after every change. */
+    private val onChanged: () -> Unit = {},
+) {
     sealed interface State {
         data object Loading : State
         data class Ready(val contacts: List<PrivateContact>) : State
-        /** The file is there but can't be opened; nothing is changed. */
-        data object Unreadable : State
+        /** The file is there but can't be opened; nothing is changed. [mayStartEmpty]: not only because the phone is busy. */
+        data class Unreadable(val mayStartEmpty: Boolean) : State
     }
 
-    private val file = File(app.filesDir, FILE)
-    private val tmp = File(app.filesDir, "$FILE.tmp")
-    private val json = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+    private val file = privateFile(dir, keys)
     private val mutex = Mutex()
+    private var trying: Job? = null
 
     private val _state = MutableStateFlow<State>(State.Loading)
     val state: StateFlow<State> = _state
 
+    /** Reads the file, and tries again by itself, further and further apart, while it can't be opened. */
+    @Synchronized
     fun load() {
-        if (_state.value is State.Ready) return
-        scope.launch { mutex.withLock { _state.value = withContext(Dispatchers.IO) { read() } } }
+        if (_state.value is State.Ready || trying?.isActive == true) return
+        trying = scope.launch {
+            open()
+            for (pause in retries) {
+                if (_state.value is State.Ready) break
+                delay(pause)
+                keys.reset()
+                open()
+            }
+        }
     }
 
-    private fun read(): State {
-        if (!file.exists()) return State.Ready(emptyList())
-        return try {
-            val bytes = file.readBytes()
-            if (!SealedFile.isSealed(bytes)) return State.Unreadable
-            val key = keys.get(create = false) ?: return State.Unreadable
-            val plain = SealedFile.open(key, bytes)
-            State.Ready(json.decodeFromString(PrivateFileV1.serializer(), plain.decodeToString()).contacts)
-        } catch (e: Throwable) {
-            State.Unreadable
+    /** "Try again". */
+    suspend fun retry() {
+        keys.reset()
+        if (open() == null) mutex.withLock { if (_state.value !is State.Ready) _state.value = State.Unreadable(mayStartEmpty = true) }
+    }
+
+    /** The contacts, or null when they can't be opened. */
+    private suspend fun open(): List<PrivateContact>? = mutex.withLock { opened() }
+
+    /** Call it with [mutex] held. */
+    private suspend fun opened(): List<PrivateContact>? {
+        val now = _state.value
+        if (now is State.Ready) return now.contacts
+        val read = withContext(Dispatchers.IO) { file.load() }
+        val may = (now as? State.Unreadable)?.mayStartEmpty == true || keys.state != DataKeyStore.State.BUSY
+        _state.value = if (read != null) State.Ready(read) else State.Unreadable(may)
+        if (read != null && now is State.Unreadable) onChanged()
+        return read
+    }
+
+    /** The user's choice: what can't be opened is kept aside, and the list starts empty. False: nothing changed. */
+    suspend fun startEmpty(): Boolean = withContext(NonCancellable) {
+        mutex.withLock {
+            if (_state.value !is State.Unreadable) return@withLock true
+            withContext(Dispatchers.IO) { file.startEmpty() }.also { if (it) _state.value = State.Ready(emptyList()) }
         }
     }
 
     /** Replaces the list with [transform]'s result. False when nothing could be saved (no key, unreadable file, disk). */
-    private suspend fun change(transform: (List<PrivateContact>) -> List<PrivateContact>): Boolean = mutex.withLock {
-        val current = (_state.value as? State.Ready ?: withContext(Dispatchers.IO) { read() }.also { _state.value = it } as? State.Ready)
-            ?: return@withLock false
-        val next = transform(current.contacts)
-        val ok = withContext(Dispatchers.IO) {
-            try {
-                val key = keys.get(create = true) ?: return@withContext false
-                val plain = json.encodeToString(PrivateFileV1.serializer(), PrivateFileV1(contacts = next)).encodeToByteArray()
-                val sealed = SealedFile.sealChecked(key, plain) ?: return@withContext false
-                SealedFile.writeAtomic(file, tmp, sealed)
-                true
-            } catch (e: Throwable) {
-                runCatching { tmp.delete() }
-                false
+    private suspend fun change(transform: (List<PrivateContact>) -> List<PrivateContact>): Boolean = withContext(NonCancellable) {
+        mutex.withLock {
+            val current = opened() ?: return@withLock false
+            val next = transform(current)
+            withContext(Dispatchers.IO) { file.save(next) }.also {
+                if (it) {
+                    _state.value = State.Ready(next)
+                    onChanged()
+                }
             }
         }
-        if (ok) {
-            _state.value = State.Ready(next)
-            PrivateNamesProvider.changed(app)
-        }
-        ok
     }
 
     /** The name of the private contact with [number]; null when there is none or the file can't be opened. */
     suspend fun nameFor(number: String, region: String?): String? {
-        val ready = state.value as? State.Ready ?: mutex.withLock {
-            (_state.value as? State.Ready) ?: withContext(Dispatchers.IO) { read() }.also { _state.value = it } as? State.Ready
-        } ?: return null
-        return PrivateNamesProvider.match(ready.contacts, number, region)
+        val all = (state.value as? State.Ready)?.contacts ?: open() ?: return null
+        return PrivateNamesProvider.match(all, number, region)
     }
 
     fun get(id: String): PrivateContact? = (state.value as? State.Ready)?.contacts?.firstOrNull { it.id == id }

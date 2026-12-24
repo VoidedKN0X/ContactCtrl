@@ -106,7 +106,7 @@ fun PrivateScreen() {
         )
         when {
             state is PrivateContactsStore.State.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CtrlColors.AccentText) }
-            state is PrivateContactsStore.State.Unreadable -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_unreadable), stringResource(R.string.private_unreadable_body))
+            state is PrivateContactsStore.State.Unreadable -> PrivateUnreadable((state as PrivateContactsStore.State.Unreadable).mayStartEmpty)
             all.isEmpty() -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_empty), stringResource(R.string.private_empty_body))
             else -> {
                 SearchField(query, onChange = { query = it })
@@ -124,6 +124,36 @@ fun PrivateScreen() {
             }
         }
     }
+}
+
+/** The private contacts are there and can't be opened. Nothing was changed; starting empty is the user's own choice. */
+@Composable
+private fun PrivateUnreadable(mayStartEmpty: Boolean) {
+    val context = LocalContext.current
+    val c = context.container
+    val scope = rememberCoroutineScope()
+    var confirm by remember { mutableStateOf(false) }
+    MessageView(
+        Icons.Outlined.Lock,
+        stringResource(R.string.private_unreadable),
+        stringResource(R.string.private_unreadable_body),
+        actionLabel = stringResource(R.string.lock_try_again),
+        onAction = { scope.launch { c.privateContacts.retry() } },
+        secondLabel = if (mayStartEmpty) stringResource(R.string.private_start_empty) else null,
+        onSecond = { confirm = true },
+    )
+    if (confirm) ConfirmDialog(
+        title = stringResource(R.string.private_start_empty_title),
+        body = stringResource(R.string.private_start_empty_body),
+        confirm = stringResource(R.string.private_start_empty),
+        onDismiss = { confirm = false },
+        onConfirm = {
+            confirm = false
+            scope.launch {
+                if (!c.privateContacts.startEmpty()) Toast.makeText(context, context.getString(R.string.private_start_empty_failed), Toast.LENGTH_LONG).show()
+            }
+        },
+    )
 }
 
 @Composable
@@ -160,7 +190,7 @@ fun PrivateDetailScreen(id: String) {
         })
         when {
             state is PrivateContactsStore.State.Loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CtrlColors.AccentText) }
-            state is PrivateContactsStore.State.Unreadable -> MessageView(Icons.Outlined.Lock, stringResource(R.string.private_unreadable), stringResource(R.string.private_unreadable_body))
+            state is PrivateContactsStore.State.Unreadable -> PrivateUnreadable((state as PrivateContactsStore.State.Unreadable).mayStartEmpty)
             d == null -> MessageView(Icons.Outlined.PersonOff, stringResource(R.string.contact_not_found))
             else -> Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 24.dp)) {
                 Header(d, 0)

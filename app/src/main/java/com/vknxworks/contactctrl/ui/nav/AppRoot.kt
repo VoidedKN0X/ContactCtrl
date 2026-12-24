@@ -57,7 +57,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.first
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -125,45 +124,43 @@ private fun MainScaffold() {
     }
 
     // What another app asked for: open a contact, add one, import a file.
-    val pending by c.pending.collectAsStateWithLifecycle()
-    LaunchedEffect(pending) {
-        val launch = pending ?: return@LaunchedEffect
-        // Opened by another app while closed: wait until the screens exist before opening one.
-        navController.currentBackStackEntryFlow.first()
-        c.pending.value = null
-        when (launch) {
-            is Launch.View, is Launch.Edit -> {
-                val uri = if (launch is Launch.View) launch.uri else (launch as Launch.Edit).uri
-                val found = c.contacts.resolve(uri)
-                if (found == null) {
-                    Toast.makeText(context, context.getString(R.string.contact_not_found), Toast.LENGTH_SHORT).show()
-                } else if (launch is Launch.Edit) {
-                    navigator.navigate(EditRoute(found.first, found.second))
-                } else {
-                    navigator.navigate(DetailRoute(found.first, found.second))
+    LaunchedEffect(Unit) {
+        c.pending.handEach(
+            // Opened by another app while closed: wait until the screens exist before opening one.
+            ready = { navController.currentBackStackEntryFlow.first() },
+        ) { launch ->
+            when (launch) {
+                is Launch.View, is Launch.Edit -> {
+                    val uri = if (launch is Launch.View) launch.uri else (launch as Launch.Edit).uri
+                    val found = c.contacts.resolve(uri);
+                    {
+                        if (found == null) Toast.makeText(context, context.getString(R.string.contact_not_found), Toast.LENGTH_SHORT).show()
+                        else if (launch is Launch.Edit) navigator.open(EditRoute(found.first, found.second))
+                        else navigator.navigate(DetailRoute(found.first, found.second))
+                    }
+                }
+                is Launch.Insert -> {
+                    { c.prefill = launch.draft; navigator.open(EditRoute(prefill = true)) }
+                }
+                is Launch.InsertOrEdit -> {
+                    { c.prefill = launch.draft; navigator.open(AddToRoute) }
+                }
+                is Launch.ShowOrCreate -> {
+                    val found = c.contacts.findByPhoneOrEmail(launch.value, launch.isEmail);
+                    {
+                        if (found != null) navigator.navigate(DetailRoute(found.first, found.second))
+                        else { c.prefill = launch.draft; navigator.open(EditRoute(prefill = true)) }
+                    }
+                }
+                is Launch.Import -> {
+                    { navigator.open(ImportRoute((listOf(launch.uri) + launch.more).joinToString("\n"))) }
                 }
             }
-            is Launch.Insert -> {
-                c.prefill = launch.draft
-                navigator.navigate(EditRoute(prefill = true))
-            }
-            is Launch.InsertOrEdit -> {
-                c.prefill = launch.draft
-                navigator.navigate(AddToRoute)
-            }
-            is Launch.ShowOrCreate -> {
-                val found = c.contacts.findByPhoneOrEmail(launch.value, launch.isEmail)
-                if (found != null) navigator.navigate(DetailRoute(found.first, found.second))
-                else {
-                    c.prefill = launch.draft
-                    navigator.navigate(EditRoute(prefill = true))
-                }
-            }
-            is Launch.Import -> navigator.navigate(ImportRoute((listOf(launch.uri) + launch.more).joinToString("\n")))
         }
     }
 
-    CompositionLocalProvider(LocalNavigator provides navigator) {
+    val shelf = remember(navController) { EditorShelf() }
+    CompositionLocalProvider(LocalNavigator provides navigator, LocalEditorShelf provides shelf) {
         // One navigation host for both layouts: turning the phone keeps the page you were on.
         val host = remember(navController) { androidx.compose.runtime.movableContentOf { AppNavHost(navController) } }
         BoxWithConstraints(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).pulseGlow(LocalCtrlColors.current.isDark).windowInsetsPadding(sideInsets())) {
