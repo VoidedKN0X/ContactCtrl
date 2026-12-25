@@ -12,7 +12,7 @@
     <string name="lock_erase_sure_title">Endgültig löschen?</string>
     <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. ContactCtrl schließt sich und startet wie frisch installiert.</string>
     <string name="lock_erase_confirm">Alles löschen</string>
-    <string name="lock_erase_failed">Android hat nichts gelöscht. Versuche es erneut oder lösche den Speicher von ContactCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von ContactCtrl in den Android-Einstellungen.</string>
     <string name="lock_reset_prompt_title">App-Sperre von ContactCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Displaysperre konnte nicht angezeigt werden</string>
@@ -399,4 +399,15 @@
     <string name="private_start_empty_body">Mach das nur, wenn erneutes Versuchen nicht hilft. Die privaten Kontakte, die sich nicht öffnen lassen, bleiben auf diesem Smartphone, werden nicht gelöscht und kommen von selbst zurück, falls der Schlüssel je wieder funktioniert. Ohne den Schlüssel kann sie kein App-Update öffnen, und von privaten Kontakten gibt es keine Sicherung. Deine gewöhnlichen Kontakte sind nicht betroffen.</string>
     <string name="private_start_empty_failed">Das hat nicht geklappt. Es wurde nichts geändert. Versuche es später erneut.</string>
     <string name="backup_password_unreadable">Das gespeicherte Passwort lässt sich nicht öffnen, deshalb wird keine Sicherung erstellt. Lege erneut ein Passwort fest oder warte: ContactCtrl versucht es bei der nächsten Sicherung wieder</string>
+    <string name="settings_file_unreadable">Geht gerade nicht: Deine Einstellungen können nicht gelesen werden. Öffne die App erneut, um es noch einmal zu versuchen oder neu zu beginnen.</string>
+    <string name="settings_unreadable">Deine Einstellungen können nicht gelesen werden</string>
+    <string name="settings_unreadable_restart">Falls Geburtstagserinnerungen an waren, warten sie, bis du ContactCtrl öffnest und die Einstellungen gelesen werden können. Es wurde nichts gelöscht.</string>
+    <string name="settings_unreadable_body">Die Datei mit deinen Einstellungen ist beschädigt oder leer. Es wurde nichts geändert. Solange sie nicht gelesen werden kann, gelten die Standardeinstellungen, wobei alles eingeschaltet ist, was etwas verbirgt oder schützt, und Änderungen an Einstellungen werden nicht gespeichert.</string>
+    <string name="settings_unreadable_try_again">Erneut versuchen</string>
+    <string name="settings_unreadable_start_over">Neu beginnen</string>
+    <string name="settings_unreadable_still">Die Einstellungen können immer noch nicht gelesen werden.</string>
+    <string name="settings_unreadable_sure">Mit den Standardeinstellungen neu beginnen?</string>
+    <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt.</string>
+    <string name="settings_unreadable_back">Zurück</string>
+    <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
 </resources>

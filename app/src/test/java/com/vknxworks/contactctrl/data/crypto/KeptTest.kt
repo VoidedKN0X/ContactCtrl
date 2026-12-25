@@ -309,4 +309,14 @@ class KeptTest {
     }
 
     private companion object { const val NAME = "things.json" }
+
+    @Test fun theFirstSaveWorksWithALostKeyAndNothingStored() {
+        kept().save(listOf("a"))
+        file.delete()
+        phone.kill()
+        val k = kept()
+        assertEquals(emptyList<String>(), k.load())
+        assertTrue(k.save(listOf("b")))
+        assertEquals(listOf("b"), kept().load())
+    }
 }

@@ -31,6 +31,15 @@ class EditorShelfTest {
         assertNotSame(first, page.keep("edit") { Typed() })
     }
 
+    @Test fun nothingStaysOfAnEditorThatWasClosed() {
+        val shelf = EditorShelf()
+        val page = shelf.page("a")
+        page.keep("edit") { Typed() }.text = "Alice"
+        shelf.drop("a")
+        assertNotSame(page, shelf.page("a"))
+        assertEquals("", shelf.page("a").keep("edit") { Typed() }.text)
+    }
+
     /** A page is drawn in a snapshot of its own: what it starts keeping there has to be readable at once. */
     @Test fun aPageCanReadWhatItJustStartedToKeep() {
         val page = EditorShelf().page("a")

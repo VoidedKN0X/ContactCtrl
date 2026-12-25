@@ -46,7 +46,12 @@ fun SettingsFileGroup(settings: AppSettings) {
     val exportPicker = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri == null) return@rememberLauncherForActivityResult
         c.appScope.launch {
-            val text = SettingsBackup.encode(SettingsBackup.of(c.settings.current(), BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
+            val own = c.settings.known()
+            if (own == null) {
+                withContext(Dispatchers.Main) { Toast.makeText(context, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() }
+                return@launch
+            }
+            val text = SettingsBackup.encode(SettingsBackup.of(own, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
             val ok = runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null }.getOrDefault(false)
             withContext(Dispatchers.Main) {
                 Toast.makeText(context, context.getString(if (ok) R.string.settings_file_saved else R.string.settings_file_failed), Toast.LENGTH_SHORT).show()
@@ -63,7 +68,11 @@ fun SettingsFileGroup(settings: AppSettings) {
                     if (bytes.size > 64 * 1024) null else SettingsBackup.decode(bytes.decodeToString())
                 }
             }.getOrNull()
-            val current = c.settings.current()
+            val current = c.settings.known()
+            if (current == null) {
+                withContext(Dispatchers.Main) { Toast.makeText(context, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() }
+                return@launch
+            }
             val next = backup?.applyTo(current, canNotify = context.hasPermission(Manifest.permission.POST_NOTIFICATIONS))
             withContext(Dispatchers.Main) {
                 when {
@@ -96,10 +105,10 @@ fun SettingsFileGroup(settings: AppSettings) {
                     pending = null
                     c.appScope.launch {
                         // Applied to what is saved at this moment, so nothing outside the file is undone.
-                        c.settings.update { cur -> SettingsBackup.decodeApplied(cur, next) }
+                        val ok = c.settings.update { cur -> SettingsBackup.decodeApplied(cur, next) }
                         BirthdayReminders.schedule(context)
                         BackupScheduler.schedule(context)
-                        withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(R.string.settings_imported), Toast.LENGTH_SHORT).show() }
+                        withContext(Dispatchers.Main) { Toast.makeText(context, context.getString(if (ok) R.string.settings_imported else R.string.settings_unreadable_failed), Toast.LENGTH_SHORT).show() }
                     }
                 }) { Text(stringResource(R.string.settings_import_replace), color = CtrlColors.AccentText) }
             },

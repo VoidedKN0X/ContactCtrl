@@ -5,8 +5,6 @@ import androidx.annotation.StringRes
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -16,14 +14,14 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.File
 import java.io.IOException
 
-val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "contactctrl")
+private val Context.appDataStore: DataStore<Preferences> by preferencesDataStore(name = "contactctrl")
 
 /** How long ContactCtrl can be in the background before the app lock asks again (-1: only after a restart). */
 enum class LockTimeout(@StringRes val label: Int, val millis: Long) {
@@ -108,14 +106,24 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val lastBackupFailed = booleanPreferencesKey("last_backup_failed")
     }
 
-    private val prefs: Flow<Preferences> = context.appDataStore.data.catch { e ->
-        if (e is IOException) emit(emptyPreferences()) else throw e
+    val file = File(context.filesDir, "datastore/contactctrl.preferences_pb")
+
+    /** The settings file. While it can't be read, no call starts at once, CallCtrl gets no names, and no backup is made or removed. */
+    val safe = SafePrefs(context.appDataStore, file) {
+        it[K.hideScreenshots] = true
+        it[K.hideRecents] = true
+        it[K.tapToCall] = false
+        it[K.namesInCallCtrl] = false
+        it[K.birthdayReminders] = false
+        it[K.backupOn] = false
     }
 
-    private val current = MutableStateFlow(AppSettings())
+    private val prefs: Flow<Preferences> = safe.dataOrCautious
+
+    private val current = MutableStateFlow(safe.cautious.toSettings())
     private val read = MutableStateFlow(false)
 
-    /** The settings; the defaults until the saved ones have been read (see [loaded]). */
+    /** The settings; the cautious ones ([safe]) until the saved ones have been read (see [loaded]). */
     val settings: StateFlow<AppSettings> = current.asStateFlow()
 
     /**
@@ -156,10 +164,13 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
     /** The saved settings, read from disk (for background work, where [settings] may not have loaded yet). */
     suspend fun current(): AppSettings = prefs.first().toSettings()
 
-    /** Saves a change. If the phone's storage fails, the change is dropped instead of closing the app. */
-    suspend fun update(transform: (AppSettings) -> AppSettings) {
+    /** The same, or null while they can't be read: then jobs and alarms stay as they are. */
+    suspend fun known(): AppSettings? = prefs.first().takeIf { it !== safe.cautious }?.toSettings()
+
+    /** Saves a change. False when that isn't possible: then nothing changed. */
+    suspend fun update(transform: (AppSettings) -> AppSettings): Boolean {
         try {
-            context.appDataStore.edit { p ->
+            safe.edit { p ->
                 val s = transform(p.toSettings())
                 p[K.nameOrder] = s.nameOrder.name
                 p[K.sortBy] = s.sortBy.name
@@ -180,8 +191,10 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
                 p[K.lastBackupFailed] = s.lastBackupFailed
             }
             com.vknxworks.contactctrl.data.contacts.PrivateNamesProvider.changed(context)
-        } catch (e: IOException) {
-            // Nothing to do: the settings stay as they were.
+            return true
+        } catch (_: IOException) {
+            // The settings stay as they were.
+            return false
         }
     }
 }

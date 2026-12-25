@@ -1,5 +1,7 @@
 package com.vknxworks.contactctrl
 
+import com.vknxworks.contactctrl.ui.lock.AppLock
+import com.vknxworks.contactctrl.ui.components.SettingsNotice
 import android.content.Intent
 import android.os.Bundle
 import android.view.WindowManager
@@ -26,7 +28,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         if (savedInstanceState == null) take(intent)
         secureBeforeFirstFrame()
-        setContent { CtrlWindow(this) { AppRoot() } }
+        setContent {
+            CtrlWindow(this) {
+                AppRoot()
+                if (AppLock.request == null) SettingsNotice(container.settings.safe)
+            }
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

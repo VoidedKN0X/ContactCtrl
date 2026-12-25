@@ -11,7 +11,7 @@
     <string name="lock_erase_sure_title">Erase it for good?</string>
     <string name="lock_erase_sure_body">This can\'t be undone. ContactCtrl closes and starts as if it was just installed.</string>
     <string name="lock_erase_confirm">Erase everything</string>
-    <string name="lock_erase_failed">Android didn\'t erase anything. Try again, or clear ContactCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear ContactCtrl\'s storage in Android\'s settings.</string>
     <string name="lock_reset_prompt_title">Reset ContactCtrl\'s app lock</string>
     <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
     <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>
@@ -398,4 +398,15 @@
     <string name="private_start_empty_body">Only do this if trying again doesn\'t help. The private contacts that can\'t be opened are kept on this phone, not deleted, and come back by themselves if the key ever works again. Without the key, no app update can open them, and there is no backup of private contacts. Your ordinary contacts are not affected.</string>
     <string name="private_start_empty_failed">That didn\'t work. Nothing was changed. Try again later.</string>
     <string name="backup_password_unreadable">The saved password can\'t be opened, so no backup is made. Set a password again, or wait: ContactCtrl tries again at the next backup</string>
+    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again to try again or start over.</string>
+    <string name="settings_unreadable">Your settings can\'t be read</string>
+    <string name="settings_unreadable_restart">If birthday reminders were on, they wait until you open ContactCtrl and the settings can be read. Nothing was deleted.</string>
+    <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
+    <string name="settings_unreadable_try_again">Try again</string>
+    <string name="settings_unreadable_start_over">Start over</string>
+    <string name="settings_unreadable_still">The settings still can\'t be read.</string>
+    <string name="settings_unreadable_sure">Start over with the standard settings?</string>
+    <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept.</string>
+    <string name="settings_unreadable_back">Back</string>
+    <string name="settings_unreadable_failed">That didn\'t work.</string>
 </resources>

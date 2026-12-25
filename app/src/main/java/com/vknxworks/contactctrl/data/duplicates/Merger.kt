@@ -6,15 +6,14 @@ import android.provider.ContactsContract
 import android.provider.ContactsContract.AggregationExceptions
 import android.provider.ContactsContract.RawContacts
 import android.telephony.TelephonyManager
-import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.vknxworks.contactctrl.data.contacts.Accounts
-import com.vknxworks.contactctrl.data.settings.appDataStore
+import com.vknxworks.contactctrl.data.settings.SafePrefs
+import com.vknxworks.contactctrl.data.settings.clearBut
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withContext
@@ -53,13 +52,13 @@ data class RawRef(val id: Long, val contactId: Long, val accountType: String?, v
  * show in the merged contact. "Not duplicates" answers and the merges made here (for undo) are kept in
  * ContactCtrl's own settings, never in the contacts.
  */
-class Merger(private val context: Context, scope: CoroutineScope) {
+class Merger(private val context: Context, scope: CoroutineScope, private val safe: SafePrefs) {
     private val resolver = context.contentResolver
     private val json = Json { ignoreUnknownKeys = true }
     private val dismissedKey = stringPreferencesKey("dup_dismissed")
     private val mergesKey = stringPreferencesKey("dup_merges")
 
-    private val prefs = context.appDataStore.data.catch { e -> if (e is IOException) emit(androidx.datastore.preferences.core.emptyPreferences()) else throw e }
+    private val prefs = safe.dataOrCautious
 
     /** Pairs of contacts (lookup keys, see [DuplicateFinder.pairKey]) marked "not duplicates". */
     val dismissed: StateFlow<Set<String>> = prefs
@@ -142,6 +141,8 @@ class Merger(private val context: Context, scope: CoroutineScope) {
         runCatching {
             val groups = contactIds.distinct().map { rawIdsOf(it) }.filter { it.isNotEmpty() }
             if (groups.size < 2 || groups.sumOf { it.size } > MAX_RAWS) return@runCatching Result.Failed
+            // It couldn't be written down, so it couldn't be undone either.
+            if (safe.unreadable.value) return@runCatching Result.Failed
             setPairs(groups, AggregationExceptions.TYPE_KEEP_TOGETHER)
             val record = MergeRecord(UUID.randomUUID().toString(), name.take(200), groups, System.currentTimeMillis())
             edit { p -> p[mergesKey] = json.encodeToString(ListSerializer(MergeRecord.serializer()), (listOf(record) + mergesNow(p)).take(MAX_RECORDS)) }
@@ -160,12 +161,15 @@ class Merger(private val context: Context, scope: CoroutineScope) {
         }.getOrDefault(false)
     }
 
+    /** "Forgot PIN?" clears the settings in [file]; the merges and answers, which belong to your contacts, stay when they can be read. */
+    suspend fun clearSettings(file: java.io.File) = safe.clearBut(file, mergesKey, dismissedKey)
+
     private fun mergesNow(p: androidx.datastore.preferences.core.Preferences): List<MergeRecord> =
         p[mergesKey]?.let { runCatching { json.decodeFromString(ListSerializer(MergeRecord.serializer()), it) }.getOrNull() }.orEmpty()
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         try {
-            context.appDataStore.edit { block(it) }
+            safe.edit { block(it) }
         } catch (_: IOException) {
             // The answer isn't kept; nothing else changes.
         }

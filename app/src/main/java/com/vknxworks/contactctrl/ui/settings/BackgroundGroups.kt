@@ -113,10 +113,16 @@ fun BackupGroup(settings: AppSettings) {
             Toast.makeText(context, context.getString(R.string.backup_folder_failed), Toast.LENGTH_LONG).show()
             return@rememberLauncherForActivityResult
         }
-        // Let go of the folder picked before, if it was another one.
-        val old = settings.backupFolder
-        if (old.isNotEmpty() && old != uri.toString()) runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(old), flags) }
-        save { it.copy(backupFolder = uri.toString(), backupOn = true) }
+        c.appScope.launch {
+            var old = ""
+            if (c.settings.update { old = it.backupFolder; it.copy(backupFolder = uri.toString(), backupOn = true) }) {
+                // Let go of the folder picked before, if it was another one.
+                if (old.isNotEmpty() && old != uri.toString()) runCatching { context.contentResolver.releasePersistableUriPermission(Uri.parse(old), flags) }
+                BackupScheduler.schedule(context)
+            } else {
+                withContext(Dispatchers.Main) { Toast.makeText(context, R.string.settings_unreadable_failed, Toast.LENGTH_LONG).show() }
+            }
+        }
     }
     fun pickFolder() {
         AppLock.expectReturn()
@@ -209,8 +215,11 @@ fun BackupGroup(settings: AppSettings) {
         ) {
             confirmPlain = null
             c.appScope.launch {
-                withContext(Dispatchers.IO) { c.backupPassword.clear() }
-                withContext(Dispatchers.Main) { if (ask == PasswordAsk.SETUP) pickFolder() }
+                val gone = withContext(Dispatchers.IO) { c.backupPassword.clear() }
+                withContext(Dispatchers.Main) {
+                    if (!gone) android.widget.Toast.makeText(context, R.string.settings_unreadable_failed, android.widget.Toast.LENGTH_LONG).show()
+                    else if (ask == PasswordAsk.SETUP) pickFolder()
+                }
             }
         }
     }

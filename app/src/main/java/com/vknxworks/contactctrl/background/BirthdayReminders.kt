@@ -31,21 +31,50 @@ import java.time.ZonedDateTime
  */
 object BirthdayReminders {
     private const val CHANNEL = "birthdays"
+    private const val UNREADABLE = "unreadable"
     internal const val ACTION = "com.vknxworks.contactctrl.BIRTHDAYS"
     private const val WINDOW_MS = 60 * 60_000L
 
-    /** Sets (or cancels) the next daily check to match the settings. */
-    suspend fun schedule(context: Context) {
-        val s = context.container.settings.current()
+    /**
+     * Sets (or cancels) the next daily check to match the settings. While those can't be read the alarm stays as it is;
+     * [came]: it just went off, so it is set for tomorrow. [restarted]: Android may have forgotten it; that is said then.
+     */
+    suspend fun schedule(context: Context, came: Boolean = false, restarted: Boolean = false) {
         val am = context.getSystemService(AlarmManager::class.java) ?: return
+        val s = context.container.settings.known()
+        if (s == null) {
+            if (came) am.setWindow(AlarmManager.RTC_WAKEUP, System.currentTimeMillis() + 24 * 60 * 60_000L - WINDOW_MS / 2, WINDOW_MS, alarmIntent(context))
+            // Not asked with [alarmIntent]: that would make one.
+            else if (restarted && PendingIntent.getBroadcast(context, 0, Intent(context, ReminderReceiver::class.java).setAction(ACTION), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_NO_CREATE) == null) waiting(context)
+            return
+        }
         val pi = alarmIntent(context)
         am.cancel(pi)
+        context.getSystemService(NotificationManager::class.java)?.cancel(UNREADABLE, 1)
         if (!s.birthdayReminders) return
+        channel(context)
         val zone = ZoneId.systemDefault()
         val now = ZonedDateTime.now(zone)
         var next = now.toLocalDate().atTime(s.birthdayHour, 0).atZone(zone)
         if (!next.isAfter(now)) next = next.plusDays(1)
         am.setWindow(AlarmManager.RTC_WAKEUP, next.toInstant().toEpochMilli(), WINDOW_MS, pi)
+    }
+
+    private fun channel(context: Context) {
+        context.getSystemService(NotificationManager::class.java)
+            ?.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.birthday_channel), NotificationManager.IMPORTANCE_DEFAULT))
+    }
+
+    /** No alarm is set and the settings that say when can't be read: said, when reminders were ever on (there is a channel then). */
+    private fun waiting(context: Context) {
+        val nm = context.getSystemService(NotificationManager::class.java) ?: return
+        if (!context.hasPermission(Manifest.permission.POST_NOTIFICATIONS) || nm.getNotificationChannel(CHANNEL) == null) return
+        val open = PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
+        val body = context.getString(R.string.settings_unreadable_restart)
+        val n = Notification.Builder(context, CHANNEL).setSmallIcon(R.drawable.ic_stat_birthday)
+            .setContentTitle(context.getString(R.string.settings_unreadable)).setContentText(body)
+            .setStyle(Notification.BigTextStyle().bigText(body)).setContentIntent(open).setAutoCancel(true).setOnlyAlertOnce(true).build()
+        runCatching { nm.notify(UNREADABLE, 1, n) }
     }
 
     private fun alarmIntent(context: Context): PendingIntent = PendingIntent.getBroadcast(
@@ -78,9 +107,7 @@ object BirthdayReminders {
         if (!context.hasPermission(Manifest.permission.READ_CONTACTS)) return
         if (!context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)) return
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        nm.createNotificationChannel(
-            NotificationChannel(CHANNEL, context.getString(R.string.birthday_channel), NotificationManager.IMPORTANCE_DEFAULT),
-        )
+        channel(context)
         val list = runCatching { today(context) }.getOrDefault(emptyList())
         for ((key, name, age) in list) {
             val uri = Contacts.getLookupUri(0, key)
@@ -119,10 +146,11 @@ class ReminderReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {
-                if (action == BirthdayReminders.ACTION && context.container.settings.current().birthdayReminders) {
+                // Set while the settings could be read, so when they can't be now, this reminder was wanted.
+                if (action == BirthdayReminders.ACTION && context.container.settings.known()?.birthdayReminders != false) {
                     BirthdayReminders.notifyToday(context)
                 }
-                BirthdayReminders.schedule(context)
+                BirthdayReminders.schedule(context, came = action == BirthdayReminders.ACTION, restarted = action != BirthdayReminders.ACTION)
                 BackupScheduler.schedule(context)
             } catch (_: Throwable) {
             } finally {

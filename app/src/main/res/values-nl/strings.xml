@@ -11,7 +11,7 @@
     <string name="lock_erase_sure_title">Definitief wissen?</string>
     <string name="lock_erase_sure_body">Dit kan niet ongedaan gemaakt worden. ContactCtrl sluit en begint alsof het net geïnstalleerd is.</string>
     <string name="lock_erase_confirm">Alles wissen</string>
-    <string name="lock_erase_failed">Android heeft niets gewist. Probeer het opnieuw, of wis de opslag van ContactCtrl in de instellingen van Android.</string>
+    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van ContactCtrl in de instellingen van Android.</string>
     <string name="lock_reset_prompt_title">App-vergrendeling van ContactCtrl terugzetten</string>
     <string name="lock_reset_prompt_subtitle">Bevestig met de schermvergrendeling van je telefoon dat jij het bent</string>
     <string name="lock_reset_prompt_failed">De schermvergrendeling kon niet getoond worden</string>
@@ -360,6 +360,7 @@
     <string name="lock_pin_too_easy">Te makkelijk te raden. Probeer een minder voor de hand liggende pincode.</string>
     <string name="lock_pin_mismatch">De pincodes kwamen niet overeen. Begin opnieuw.</string>
     <string name="lock_save_failed">De pincode kon niet bewaard worden. Probeer opnieuw.</string>
+    <string name="lock_off_failed">De vergrendeling kon niet worden uitgezet en staat nog aan. Probeer het opnieuw.</string>
     <string name="lock_ok">OK</string>
     <string name="lock_next">Volgende</string>
     <string name="lock_done">Klaar</string>
@@ -429,4 +430,15 @@
     <string name="private_start_empty_body">Doe dit alleen als opnieuw proberen niet helpt. De privécontacten die niet open kunnen, blijven bewaard op deze telefoon, worden niet verwijderd en komen vanzelf terug als de sleutel ooit weer werkt. Zonder de sleutel kan geen enkele app-update ze openen, en van privécontacten is er geen back-up. Je gewone contacten blijven zoals ze zijn.</string>
     <string name="private_start_empty_failed">Dat is niet gelukt. Er is niets veranderd. Probeer het later opnieuw.</string>
     <string name="backup_password_unreadable">Het bewaarde wachtwoord kan niet geopend worden, dus er wordt geen back-up gemaakt. Stel opnieuw een wachtwoord in, of wacht: ContactCtrl probeert het bij de volgende back-up opnieuw</string>
+    <string name="settings_file_unreadable">Kan nu niet: je instellingen kunnen niet gelezen worden. Open de app opnieuw om het nog eens te proberen of opnieuw te beginnen.</string>
+    <string name="settings_unreadable">Je instellingen kunnen niet gelezen worden</string>
+    <string name="settings_unreadable_restart">Als verjaardagsherinneringen aan stonden, wachten ze tot je ContactCtrl opent en de instellingen gelezen kunnen worden. Er is niets verwijderd.</string>
+    <string name="settings_unreadable_body">Het bestand met je instellingen is beschadigd of leeg. Er is niets gewijzigd. Zolang het niet gelezen kan worden, gelden de standaardinstellingen, met alles wat iets verbergt of beschermt ingeschakeld, en worden wijzigingen van instellingen niet bewaard.</string>
+    <string name="settings_unreadable_try_again">Opnieuw proberen</string>
+    <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
+    <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
+    <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
+    <string name="settings_unreadable_back">Terug</string>
+    <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
 </resources>

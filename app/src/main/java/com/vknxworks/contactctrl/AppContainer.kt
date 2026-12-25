@@ -41,7 +41,7 @@ class AppContainer(val context: Context) {
     val backupPassword = com.vknxworks.contactctrl.background.BackupPassword(context.filesDir, dataKeys, com.vknxworks.contactctrl.background.RememberedInPrefs(context))
 
     /** Merging and separating duplicates, and the "not duplicates" answers. */
-    val merger by lazy { com.vknxworks.contactctrl.data.duplicates.Merger(context, appScope) }
+    val merger by lazy { com.vknxworks.contactctrl.data.duplicates.Merger(context, appScope, settings.safe) }
 
     /** What another app asked to open; the main screen picks it up. */
     val pending = MutableStateFlow<Launch?>(null)
@@ -73,9 +73,9 @@ class AppContainer(val context: Context) {
     fun resetLock(what: String) {
         appScope.launch {
             val ok = LockReset.run(vault, what, { LockReset.eraseApp(context) }) {
-                settings.update { AppSettings() }
+                merger.clearSettings(settings.file)
                 // The scheduled backup is off again with the settings; its password goes too.
-                withContext(Dispatchers.IO) { backupPassword.clear() }
+                check(withContext(Dispatchers.IO) { backupPassword.clear() }) { "the backup password is still there" }
             }
             if (!ok) LockReset.tellFailed(context) else if (what != LockReset.ERASE) AppLock.markUnlocked()
         }

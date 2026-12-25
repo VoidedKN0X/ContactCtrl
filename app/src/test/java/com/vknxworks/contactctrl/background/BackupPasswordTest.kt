@@ -120,4 +120,20 @@ class BackupPasswordTest {
         try { assertTrue(!p.set("another one".toCharArray())) } finally { dir.setWritable(true) }
         assertEquals("long enough", String((p.read() as BackupPassword.State.Set).password))
     }
+
+    @Test fun aPasswordThatCantBeDeletedStillCounts() {
+        val p = BackupPassword(dir, DataKeyStore(dir, Working), remembered)
+        assertTrue(p.set("long enough".toCharArray()))
+        dir.setWritable(false)
+        try {
+            assertTrue("this folder can still be written to", runCatching { File(dir, "try").writeText("x") }.isFailure)
+            assertFalse(p.clear())
+            assertTrue(p.isSet.value)
+        } finally {
+            dir.setWritable(true)
+        }
+        assertEquals("long enough", String((p.read() as BackupPassword.State.Set).password))
+        assertTrue(p.clear())
+        assertFalse(p.isSet.value)
+    }
 }

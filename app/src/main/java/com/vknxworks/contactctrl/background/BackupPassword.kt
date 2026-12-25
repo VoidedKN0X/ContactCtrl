@@ -96,14 +96,15 @@ class BackupPassword(dir: File, private val keys: DataKeyStore, private val reme
         }
     }
 
-    /** Forgets the password: backups made from now on are ordinary .vcf files. */
+    /** Forgets the password: backups made from now on are ordinary .vcf files. False when it is still on the phone, and still counts. */
     @Synchronized
-    fun clear() {
+    fun clear(): Boolean {
         runCatching { file.delete() }
         runCatching { tmp.delete() }
         remembered.on = false
         _isSet.value = isOn()
         if (!_isSet.value) _unreadable.value = false
+        return !_isSet.value
     }
 
     private companion object {

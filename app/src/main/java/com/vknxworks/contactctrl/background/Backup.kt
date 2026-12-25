@@ -35,7 +35,8 @@ object BackupScheduler {
     private const val JOB_ID = 4101
 
     suspend fun schedule(context: Context) {
-        val s = context.container.settings.current()
+        // Not known: a job that is there stays, and does nothing until the settings can be read.
+        val s = context.container.settings.known() ?: return
         val js = context.getSystemService(JobScheduler::class.java) ?: return
         if (!s.backupOn || s.backupFolder.isEmpty()) {
             js.cancel(JOB_ID)
@@ -58,7 +59,7 @@ object BackupScheduler {
      */
     suspend fun runOnce(context: Context): Boolean {
         val c = context.container
-        val s = c.settings.current()
+        val s = c.settings.known() ?: return false
         val ok = s.backupFolder.isNotEmpty() && context.hasPermission(Manifest.permission.READ_CONTACTS) &&
             runCatching { write(context, Uri.parse(s.backupFolder), s.backupKeep) }.getOrDefault(false)
         c.settings.update { it.copy(lastBackupAt = if (ok) System.currentTimeMillis() else it.lastBackupAt, lastBackupFailed = !ok) }
