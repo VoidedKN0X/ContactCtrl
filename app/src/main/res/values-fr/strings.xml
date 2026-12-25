@@ -408,7 +408,7 @@
     <string name="settings_unreadable_start_over">Recommencer</string>
     <string name="settings_unreadable_still">Les réglages ne peuvent toujours pas être lus.</string>
     <string name="settings_unreadable_sure">Recommencer avec les réglages par défaut ?</string>
-    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé.</string>
+    <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé. Les contacts fusionnés le restent, mais ContactCtrl ne peut plus les séparer, et les paires que vous aviez marquées comme n\'étant pas des doublons sont de nouveau proposées.</string>
     <string name="settings_unreadable_back">Retour</string>
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
 </resources>

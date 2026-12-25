@@ -438,7 +438,7 @@
     <string name="settings_unreadable_start_over">Opnieuw beginnen</string>
     <string name="settings_unreadable_still">De instellingen kunnen nog steeds niet gelezen worden.</string>
     <string name="settings_unreadable_sure">Opnieuw beginnen met de standaardinstellingen?</string>
-    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard.</string>
+    <string name="settings_unreadable_sure_body">Je moet je eigen instellingen opnieuw maken. Opties zoals \"Verbergen in screenshots\" staan dan uit. Het beschadigde bestand wordt bewaard. Contacten die je hebt samengevoegd blijven samen, maar ContactCtrl kan ze niet meer splitsen, en paren die je als geen dubbels hebt aangeduid worden opnieuw voorgesteld.</string>
     <string name="settings_unreadable_back">Terug</string>
     <string name="settings_unreadable_failed">Dat is niet gelukt.</string>
 </resources>

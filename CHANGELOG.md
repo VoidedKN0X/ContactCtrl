@@ -4,6 +4,13 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.4 (2026-12-25)
+
+CHECKED_LINE
+
+### Fixed
+- **"Start over" with settings that can't be read now says what it means for merged contacts:** they stay merged, but ContactCtrl can't separate them again, and pairs you marked as not duplicates are suggested again.
+
 ## v0.14.3 (2026-12-25)
 
 Checked before this release was published, on a Samsung Galaxy S9 with made-up contacts and test builds shrunk like the released ones, without internet and without a crash: updating from 0.14.2 with the app lock on; turning the lock off and on again; damaged settings, which 0.14.2 silently replaced by the standard ones and this version says and keeps, with "Try again" and "Start over"; a damaged lock file, where the PIN still worked; "Forgot PIN?" both ways, where a merge made in 0.14.2 stayed after the first and could be undone, and nothing was left after "Erase everything"; and the notification about birthday reminders, when Android had dropped the alarm and told ContactCtrl that the phone had started. The phone itself wasn't restarted, and a stand-in answered for its screen lock. **Only in automatic tests:** a full storage, a lock that can't be turned off or reset because nothing can be saved, both lock files damaged, and choosing another backup folder. **Not tried:** a real fingerprint.
