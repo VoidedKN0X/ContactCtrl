@@ -53,6 +53,7 @@ import com.vknxworks.contactctrl.ui.components.GroupChoice
 import com.vknxworks.contactctrl.ui.components.GroupRow
 import com.vknxworks.contactctrl.ui.components.GroupSwitch
 import com.vknxworks.contactctrl.ui.components.ScreenTopBar
+import com.vknxworks.contactctrl.ui.contacts.allContactKeys
 import com.vknxworks.contactctrl.ui.contacts.writeVCards
 import com.vknxworks.contactctrl.ui.lock.AppLock
 import com.vknxworks.contactctrl.ui.lock.PinRequest
