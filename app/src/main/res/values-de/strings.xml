@@ -311,6 +311,7 @@
     <string name="backup_never">Noch keine Sicherung</string>
     <string name="backup_last">Letzte Sicherung: %1$s</string>
     <string name="backup_last_failed">Die letzte Sicherung ist fehlgeschlagen. Prüfe, ob der Ordner noch existiert, oder wähle ihn erneut.</string>
+    <string name="backup_last_no_access">Letzte Sicherung fehlgeschlagen: kein Zugriff auf deine Kontakte.</string>
     <string name="backup_footer">Läuft, wenn der Akku nicht fast leer ist, es kann also etwas warten. Mit Passwort sind die Sicherungen verschlüsselte Dateien (….vcf.enc), die nur ContactCtrl öffnet, mit diesem Passwort: Einstellungen, „Aus einer .vcf-Datei importieren“. Ohne Passwort sind es gewöhnliche .vcf-Dateien, die jeder lesen kann. Nur Sicherungsdateien, die ContactCtrl selbst erstellt hat (contactctrl-backup-…), werden gelöscht, um die gewählte Anzahl zu behalten. Private Kontakte sind nicht enthalten.</string>
 
     <!-- Private contacts -->

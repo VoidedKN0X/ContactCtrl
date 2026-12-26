@@ -1,6 +1,7 @@
 package com.vknxworks.contactctrl.ui.settings
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -84,6 +85,10 @@ fun BirthdayGroup(settings: AppSettings) {
     }
 }
 
+/** What to do about it: without access to the contacts another folder doesn't help. */
+private fun lastFailed(context: Context): Int =
+    if (context.hasPermission(android.Manifest.permission.READ_CONTACTS)) R.string.backup_last_failed else R.string.backup_last_no_access
+
 /** The scheduled .vcf backup: folder, how often, how many to keep, back up now, last result. */
 @Composable
 fun BackupGroup(settings: AppSettings) {
@@ -165,7 +170,7 @@ fun BackupGroup(settings: AppSettings) {
             ) { n -> save { it.copy(backupKeep = n) } }
             val last = when {
                 running -> stringResource(R.string.backup_running)
-                settings.lastBackupFailed -> stringResource(if (passwordUnreadable) R.string.backup_password_unreadable else R.string.backup_last_failed)
+                settings.lastBackupFailed -> stringResource(if (passwordUnreadable) R.string.backup_password_unreadable else lastFailed(context))
                 settings.lastBackupAt > 0 -> stringResource(R.string.backup_last, DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(settings.lastBackupAt)))
                 else -> stringResource(R.string.backup_never)
             }
@@ -179,7 +184,7 @@ fun BackupGroup(settings: AppSettings) {
                         val ok = BackupScheduler.runOnce(context)
                         withContext(Dispatchers.Main) {
                             running = false
-                            Toast.makeText(context, context.getString(if (ok) R.string.backup_done else R.string.backup_last_failed), Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, context.getString(if (ok) R.string.backup_done else lastFailed(context)), Toast.LENGTH_SHORT).show()
                         }
                     }
                 }),

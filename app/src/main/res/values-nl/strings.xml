@@ -279,6 +279,7 @@
     <string name="backup_never">Nog geen back-up</string>
     <string name="backup_last">Laatste back-up: %1$s</string>
     <string name="backup_last_failed">De laatste back-up is mislukt. Kijk of de map nog bestaat, of kies hem opnieuw.</string>
+    <string name="backup_last_no_access">De laatste back-up is mislukt: ContactCtrl mag je contacten niet lezen.</string>
     <string name="backup_footer">Loopt wanneer de batterij niet bijna leeg is, dus het kan even wachten. Met een wachtwoord zijn de back-ups versleutelde bestanden (….vcf.enc) die alleen ContactCtrl opent, met dat wachtwoord: Instellingen, ‘Importeren uit een .vcf-bestand’. Zonder wachtwoord zijn het gewone .vcf-bestanden die iedereen kan lezen. Alleen back-upbestanden die ContactCtrl zelf maakte (contactctrl-backup-…) worden verwijderd om het gekozen aantal te behouden. Privécontacten zitten er niet in.</string>
     <string name="tab_private">Privé</string>
     <string name="private_new">Nieuw privécontact</string>

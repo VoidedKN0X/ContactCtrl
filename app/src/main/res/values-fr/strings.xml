@@ -311,6 +311,7 @@
     <string name="backup_never">Aucune sauvegarde pour l\'instant</string>
     <string name="backup_last">Dernière sauvegarde : %1$s</string>
     <string name="backup_last_failed">La dernière sauvegarde a échoué. Vérifiez que le dossier existe toujours, ou choisissez-le à nouveau.</string>
+    <string name="backup_last_no_access">Dernière sauvegarde échouée : pas d\'accès à vos contacts.</string>
     <string name="backup_footer">S\'exécute quand la batterie n\'est pas faible, il peut donc attendre un peu. Avec un mot de passe, les sauvegardes sont des fichiers chiffrés (….vcf.enc) que seul ContactCtrl ouvre, avec ce mot de passe : Réglages, « Importer un fichier .vcf ». Sans mot de passe, ce sont des fichiers .vcf ordinaires que tout le monde peut lire. Seuls les fichiers de sauvegarde créés par ContactCtrl (contactctrl-backup-…) sont supprimés pour garder le nombre choisi. Les contacts privés n\'y figurent pas.</string>
 
     <!-- Private contacts -->

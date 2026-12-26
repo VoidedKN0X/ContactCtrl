@@ -14,6 +14,7 @@ CHECKED_LINE
 ### Fixed
 - **Exporting your contacts always reads them from the phone.** Before, an export right after opening the app could hold fewer contacts than you have, as it took the list from the page. When they can't be read, nothing is written, and a file you chose to replace stays as it is. If some contacts couldn't be written, the message says how many are in the file.
 - **A backup made while the contacts can't be read no longer counts as one.** It would have been empty and could have taken the place of an older one. An empty backup, or one that misses more than one contact in ten, never replaces an older one now. Found by reading the code, never seen.
+- When a backup failed because ContactCtrl may not read your contacts, it says that instead of asking you to check the folder.
 - **Merging is written down before the contacts are joined.** Before, contacts could stay merged without a way to separate them again when saving that failed. Found by reading the code, never seen.
 - **"Start over" with settings that can't be read now says what it means for merged contacts:** they stay merged, but ContactCtrl can't separate them again, and pairs you marked as not duplicates are suggested again.
 - Turning the lock off is refused when the app locks at that same moment.

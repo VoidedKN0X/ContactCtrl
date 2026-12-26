@@ -310,6 +310,7 @@
     <string name="backup_never">No backup yet</string>
     <string name="backup_last">Last backup: %1$s</string>
     <string name="backup_last_failed">The last backup failed. Check that the folder still exists, or pick it again.</string>
+    <string name="backup_last_no_access">The last backup failed: ContactCtrl may not read your contacts.</string>
     <string name="backup_footer">Runs when the battery isn\'t low, so it may wait a bit. With a password the backups are encrypted files (….vcf.enc) that only ContactCtrl opens, with that password: Settings, “Import from a .vcf file”. Without one they are ordinary .vcf files anyone can read. Only backup files ContactCtrl made itself (contactctrl-backup-…) are deleted to keep the number you chose. Private contacts aren\'t in it.</string>
 
     <!-- Private contacts -->
