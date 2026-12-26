@@ -48,6 +48,7 @@ fun SettingsFileGroup(settings: AppSettings) {
         c.appScope.launch {
             val own = c.settings.known()
             if (own == null) {
+                withContext(Dispatchers.IO) { com.vknxworks.contactctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
                 withContext(Dispatchers.Main) { Toast.makeText(context, R.string.settings_file_unreadable, Toast.LENGTH_LONG).show() }
                 return@launch
             }

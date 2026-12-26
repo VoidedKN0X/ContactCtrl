@@ -148,6 +148,7 @@ private fun ImportExportGroup() {
             // Read here, not taken from the list on the page: that may not be there yet. Before the file is opened: a file you chose
             // to replace stays as it is when the contacts can't be read.
             val keys = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { allContactKeys(context.contentResolver) }
+            if (keys == null) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.vknxworks.contactctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
             val n = if (keys == null) -1 else runCatching {
                 context.contentResolver.openOutputStream(uri, "wt")?.use { writeVCards(context, keys, it) } ?: -1
             }.getOrDefault(-1)

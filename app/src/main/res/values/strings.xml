@@ -400,7 +400,7 @@
     <string name="private_start_empty_body">Only do this if trying again doesn\'t help. The private contacts that can\'t be opened are kept on this phone, not deleted, and come back by themselves if the key ever works again. Without the key, no app update can open them, and there is no backup of private contacts. Your ordinary contacts are not affected.</string>
     <string name="private_start_empty_failed">That didn\'t work. Nothing was changed. Try again later.</string>
     <string name="backup_password_unreadable">The saved password can\'t be opened, so no backup is made. Set a password again, or wait: ContactCtrl tries again at the next backup</string>
-    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again to try again or start over.</string>
+    <string name="settings_file_unreadable">Not possible now: your settings can\'t be read. Open the app again.</string>
     <string name="settings_unreadable">Your settings can\'t be read</string>
     <string name="settings_unreadable_restart">If birthday reminders were on, they wait until you open ContactCtrl and the settings can be read. Nothing was deleted.</string>
     <string name="settings_unreadable_body">The file with your settings is damaged or empty. Nothing was changed. Until it can be read, the standard settings count, with everything that hides or protects something turned on, and changes to settings aren\'t saved.</string>
