@@ -1,9 +1,11 @@
 package com.vknxworks.contactctrl.ui.contacts
 
 import android.content.ClipData
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.provider.ContactsContract
 import android.widget.Toast
 import androidx.core.content.FileProvider
 import com.vknxworks.contactctrl.R
@@ -13,6 +15,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.OutputStream
+
+/** The lookup keys of all contacts on the phone, or null when Android doesn't give them now: that isn't "no contacts". */
+fun allContactKeys(resolver: ContentResolver): List<String>? = runCatching {
+    resolver.query(ContactsContract.Contacts.CONTENT_URI, arrayOf(ContactsContract.Contacts.LOOKUP_KEY), null, null, null)?.use { c ->
+        buildList { while (c.moveToNext()) c.getString(0)?.let(::add) }
+    }
+}.getOrNull()
 
 /** Writes the vCards of these contacts to [out]. Returns how many were written. */
 suspend fun writeVCards(context: Context, lookupKeys: List<String>, out: OutputStream, progress: (Int) -> Unit = {}): Int =

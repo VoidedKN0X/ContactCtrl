@@ -143,9 +143,17 @@ class Merger(private val context: Context, scope: CoroutineScope, private val sa
             if (groups.size < 2 || groups.sumOf { it.size } > MAX_RAWS) return@runCatching Result.Failed
             // It couldn't be written down, so it couldn't be undone either.
             if (safe.unreadable.value) return@runCatching Result.Failed
-            setPairs(groups, AggregationExceptions.TYPE_KEEP_TOGETHER)
             val record = MergeRecord(UUID.randomUUID().toString(), name.take(200), groups, System.currentTimeMillis())
-            edit { p -> p[mergesKey] = json.encodeToString(ListSerializer(MergeRecord.serializer()), (listOf(record) + mergesNow(p)).take(MAX_RECORDS)) }
+            // Written down first: when that fails, or the app is ended in between, nothing is joined that can't be split again.
+            safe.edit { p -> p[mergesKey] = json.encodeToString(ListSerializer(MergeRecord.serializer()), (listOf(record) + mergesNow(p)).take(MAX_RECORDS)) }
+            try {
+                setPairs(groups, AggregationExceptions.TYPE_KEEP_TOGETHER)
+            } catch (e: Exception) {
+                // A part may be joined already. As before, then; if that fails too, the record stays, so that it can be undone.
+                setPairs(groups, AggregationExceptions.TYPE_AUTOMATIC)
+                edit { p -> p[mergesKey] = json.encodeToString(ListSerializer(MergeRecord.serializer()), mergesNow(p).filter { it.id != record.id }) }
+                throw e
+            }
             Result.Merged(record)
         }.getOrDefault(Result.Failed)
     }

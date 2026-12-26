@@ -56,7 +56,6 @@ import com.vknxworks.contactctrl.ui.components.ScreenTopBar
 import com.vknxworks.contactctrl.ui.contacts.writeVCards
 import com.vknxworks.contactctrl.ui.lock.AppLock
 import com.vknxworks.contactctrl.ui.lock.PinRequest
-import com.vknxworks.contactctrl.ui.lock.findActivity
 import com.vknxworks.contactctrl.ui.nav.ImportRoute
 import com.vknxworks.contactctrl.ui.nav.LocalNavigator
 import kotlinx.coroutines.launch
@@ -145,15 +144,22 @@ private fun ImportExportGroup() {
         if (uri == null) return@rememberLauncherForActivityResult
         exporting = true
         c.appScope.launch {
-            val keys = c.contacts.contacts.value.map { it.lookupKey }
-            val n = runCatching {
+            // Read here, not taken from the list on the page: that may not be there yet. Before the file is opened: a file you chose
+            // to replace stays as it is when the contacts can't be read.
+            val keys = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { allContactKeys(context.contentResolver) }
+            val n = if (keys == null) -1 else runCatching {
                 context.contentResolver.openOutputStream(uri, "wt")?.use { writeVCards(context, keys, it) } ?: -1
             }.getOrDefault(-1)
+            val all = keys?.size ?: 0
             exporting = false
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                 Toast.makeText(
                     context,
-                    if (n >= 0) context.resources.getQuantityString(R.plurals.export_done, n, n) else context.getString(R.string.export_failed),
+                    when {
+                        n < 0 || (n == 0 && all > 0) -> context.getString(R.string.export_failed)
+                        n < all -> context.getString(R.string.export_partly, n, all)
+                        else -> context.resources.getQuantityString(R.plurals.export_done, n, n)
+                    },
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -233,26 +239,7 @@ private fun PrivacyAndSecurityGroup(settings: AppSettings) {
                 checked = c.vault.biometricEnabled,
                 icon = Icons.Outlined.Fingerprint,
             ) { on ->
-                if (!on) {
-                    c.vault.disableBiometric()
-                } else if (bioAvailable) {
-                    val activity = context.findActivity()
-                    val cipher = c.vault.biometricEnrolCipher()
-                    if (activity == null || cipher == null) {
-                        Toast.makeText(context, context.getString(R.string.lock_fingerprint_setup_failed), Toast.LENGTH_SHORT).show()
-                    } else {
-                        AppLock.biometricPrompt(
-                            activity,
-                            context.getString(R.string.lock_fingerprint_enable_title),
-                            context.getString(R.string.lock_fingerprint_enable_subtitle),
-                            cipher,
-                        ) { unlocked ->
-                            if (!c.vault.finishBiometricEnrol(unlocked)) {
-                                Toast.makeText(context, context.getString(R.string.lock_fingerprint_setup_failed), Toast.LENGTH_SHORT).show()
-                            }
-                        }
-                    }
-                }
+                if (!on) c.vault.disableBiometric() else if (bioAvailable) AppLock.request = PinRequest.FINGERPRINT
             }
             GroupChoice(
                 stringResource(R.string.lock_again),

@@ -4,12 +4,24 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
-## v0.14.4 (2026-12-25)
+## v0.14.4 (2026-12-26)
 
 CHECKED_LINE
 
+### Changed
+- **Turning on fingerprint unlock asks for your PIN first.** That way nobody can add their own finger while the app happens to be open. If it is on already, nothing changes.
+
 ### Fixed
+- **Exporting your contacts always reads them from the phone.** Before, an export right after opening the app could hold fewer contacts than you have, as it took the list from the page. When they can't be read, nothing is written, and a file you chose to replace stays as it is. If some contacts couldn't be written, the message says how many are in the file.
+- **A backup made while the contacts can't be read no longer counts as one.** It would have been empty and could have taken the place of an older one. An empty backup, or one that misses more than one contact in ten, never replaces an older one now. Found by reading the code, never seen.
+- **Merging is written down before the contacts are joined.** Before, contacts could stay merged without a way to separate them again when saving that failed. Found by reading the code, never seen.
 - **"Start over" with settings that can't be read now says what it means for merged contacts:** they stay merged, but ContactCtrl can't separate them again, and pairs you marked as not duplicates are suggested again.
+- Turning the lock off is refused when the app locks at that same moment.
+- Back and Cancel no longer leave a PIN page while your PIN is being checked or saved. The page says "Saving…" meanwhile.
+- The PIN keys no longer move when a longer message comes or goes.
+- With the phone on its side, the PIN keys are beside the title. Before, some or all of them were below the edge of the screen.
+- The message when "Forgot PIN?" couldn't delete everything is short enough to be read whole.
+- After a wrong PIN, some of the keys you had pressed lost their background.
 
 ## v0.14.3 (2026-12-25)
 

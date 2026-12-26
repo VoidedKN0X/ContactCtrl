@@ -11,7 +11,7 @@
     <string name="lock_erase_sure_title">Erase it for good?</string>
     <string name="lock_erase_sure_body">This can\'t be undone. ContactCtrl closes and starts as if it was just installed.</string>
     <string name="lock_erase_confirm">Erase everything</string>
-    <string name="lock_erase_failed">The app lock is still on: something couldn\'t be deleted. Try again, or clear ContactCtrl\'s storage in Android\'s settings.</string>
+    <string name="lock_erase_failed">The app lock is still on: not everything could be deleted. Try again.</string>
     <string name="lock_reset_prompt_title">Reset ContactCtrl\'s app lock</string>
     <string name="lock_reset_prompt_subtitle">Use your phone\'s screen lock to confirm it\'s you</string>
     <string name="lock_reset_prompt_failed">Couldn\'t show the screen lock prompt</string>
@@ -214,6 +214,7 @@
     <string name="export_vcf_sub">Save every contact in one .vcf file</string>
     <string name="export_running">Exporting…</string>
     <string name="export_failed">Couldn\'t export the contacts</string>
+    <string name="export_partly">Only %1$d of %2$d contacts are in the file</string>
     <plurals name="export_done">
         <item quantity="one">%d contact exported</item>
         <item quantity="other">%d contacts exported</item>

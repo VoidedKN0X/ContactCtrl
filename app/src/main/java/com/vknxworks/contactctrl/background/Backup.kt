@@ -13,6 +13,7 @@ import com.vknxworks.contactctrl.container
 import com.vknxworks.contactctrl.data.crypto.ProtectedFile
 import com.vknxworks.contactctrl.data.crypto.ProtectingOutputStream
 import com.vknxworks.contactctrl.ui.common.hasPermission
+import com.vknxworks.contactctrl.ui.contacts.allContactKeys
 import com.vknxworks.contactctrl.ui.contacts.writeVCards
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -68,10 +69,8 @@ object BackupScheduler {
 
     private suspend fun write(context: Context, tree: Uri, keep: Int): Boolean {
         val resolver = context.contentResolver
-        val keys = ArrayList<String>()
-        resolver.query(android.provider.ContactsContract.Contacts.CONTENT_URI, arrayOf(android.provider.ContactsContract.Contacts.LOOKUP_KEY), null, null, null)?.use { cur ->
-            while (cur.moveToNext()) cur.getString(0)?.let { keys += it }
-        }
+        // Contacts that can't be read now aren't "no contacts": the older backups may be the only copy.
+        val keys = allContactKeys(resolver) ?: return false
         val dir = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val password = when (val p = context.container.backupPassword.read()) {
             BackupPassword.State.None -> null
@@ -93,9 +92,13 @@ object BackupScheduler {
             runCatching { DocumentsContract.deleteDocument(resolver, file) }
             return false
         }
-        prune(context, tree, keep)
+        // An older backup only makes place for one with the contacts in it.
+        if (mayPrune(written, keys.size)) prune(context, tree, keep)
         return true
     }
+
+    /** Whether a backup with [written] of [all] contacts may take the place of an older one: not an empty one, and not when more than one in ten is missing. */
+    internal fun mayPrune(written: Int, all: Int): Boolean = written > 0 && written.toLong() * 10 >= all.toLong() * 9
 
     /** Keeps the newest [keep] of ContactCtrl's own backup files in the folder. */
     private fun prune(context: Context, tree: Uri, keep: Int) {

@@ -12,7 +12,7 @@
     <string name="lock_erase_sure_title">Endgültig löschen?</string>
     <string name="lock_erase_sure_body">Das lässt sich nicht rückgängig machen. ContactCtrl schließt sich und startet wie frisch installiert.</string>
     <string name="lock_erase_confirm">Alles löschen</string>
-    <string name="lock_erase_failed">Die App-Sperre ist noch an: Etwas konnte nicht gelöscht werden. Versuche es erneut oder lösche den Speicher von ContactCtrl in den Android-Einstellungen.</string>
+    <string name="lock_erase_failed">Die Sperre ist noch an: Nicht alles ist gelöscht. Versuche es erneut.</string>
     <string name="lock_reset_prompt_title">App-Sperre von ContactCtrl zurücksetzen</string>
     <string name="lock_reset_prompt_subtitle">Bestätige mit der Displaysperre deines Smartphones, dass du es bist</string>
     <string name="lock_reset_prompt_failed">Displaysperre konnte nicht angezeigt werden</string>
@@ -215,6 +215,7 @@
     <string name="export_vcf_sub">Alle Kontakte in einer .vcf-Datei speichern</string>
     <string name="export_running">Wird exportiert…</string>
     <string name="export_failed">Kontakte konnten nicht exportiert werden</string>
+    <string name="export_partly">Nur %1$d von %2$d Kontakten sind in der Datei</string>
     <plurals name="export_done">
         <item quantity="one">%d Kontakt exportiert</item>
         <item quantity="other">%d Kontakte exportiert</item>

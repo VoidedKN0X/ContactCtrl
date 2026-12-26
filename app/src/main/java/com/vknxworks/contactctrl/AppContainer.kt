@@ -6,7 +6,6 @@ import com.vknxworks.contactctrl.data.contacts.ContactWriter
 import com.vknxworks.contactctrl.data.contacts.ContactsRepository
 import com.vknxworks.contactctrl.data.lock.LockReset
 import com.vknxworks.contactctrl.data.lock.LockVault
-import com.vknxworks.contactctrl.data.settings.AppSettings
 import com.vknxworks.contactctrl.data.settings.SettingsRepository
 import com.vknxworks.contactctrl.ui.lock.AppLock
 import java.io.File
@@ -60,9 +59,8 @@ class AppContainer(val context: Context) {
         withContext(Dispatchers.Default) { vault.setUp(pin) }
     }
 
-    fun disableLock() {
-        vault.disable()
-    }
+    /** After the PIN was confirmed. Nothing is sealed with the lock here. Throws, still on, when it can't or the app locked. */
+    fun disableLock() = vault.turnOff()
 
     /**
      * "Forgot PIN?", after the screen lock linked to the app lock was entered (without it the lock screen only

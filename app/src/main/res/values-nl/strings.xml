@@ -11,7 +11,7 @@
     <string name="lock_erase_sure_title">Definitief wissen?</string>
     <string name="lock_erase_sure_body">Dit kan niet ongedaan gemaakt worden. ContactCtrl sluit en begint alsof het net geïnstalleerd is.</string>
     <string name="lock_erase_confirm">Alles wissen</string>
-    <string name="lock_erase_failed">De app-vergrendeling staat nog aan: iets kon niet verwijderd worden. Probeer het opnieuw, of wis de opslag van ContactCtrl in de instellingen van Android.</string>
+    <string name="lock_erase_failed">De vergrendeling staat nog aan: niet alles is gewist. Probeer opnieuw.</string>
     <string name="lock_reset_prompt_title">App-vergrendeling van ContactCtrl terugzetten</string>
     <string name="lock_reset_prompt_subtitle">Bevestig met de schermvergrendeling van je telefoon dat jij het bent</string>
     <string name="lock_reset_prompt_failed">De schermvergrendeling kon niet getoond worden</string>
@@ -196,6 +196,7 @@
     <string name="export_vcf_sub">Bewaar elk contact in één .vcf-bestand</string>
     <string name="export_running">Bezig met exporteren…</string>
     <string name="export_failed">De contacten konden niet geëxporteerd worden</string>
+    <string name="export_partly">Maar %1$d van de %2$d contacten staan in het bestand</string>
     <plurals name="export_done">
         <item quantity="one">%d contact geëxporteerd</item>
         <item quantity="other">%d contacten geëxporteerd</item>
@@ -359,6 +360,7 @@
     <string name="lock_repeat_pin">Geef dezelfde pincode nog eens in</string>
     <string name="lock_pin_too_easy">Te makkelijk te raden. Probeer een minder voor de hand liggende pincode.</string>
     <string name="lock_pin_mismatch">De pincodes kwamen niet overeen. Begin opnieuw.</string>
+    <string name="lock_saving">Opslaan…</string>
     <string name="lock_save_failed">De pincode kon niet bewaard worden. Probeer opnieuw.</string>
     <string name="lock_off_failed">De vergrendeling kon niet worden uitgezet en staat nog aan. Probeer het opnieuw.</string>
     <string name="lock_ok">OK</string>

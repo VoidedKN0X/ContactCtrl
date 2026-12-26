@@ -12,7 +12,7 @@
     <string name="lock_erase_sure_title">Effacer définitivement ?</string>
     <string name="lock_erase_sure_body">C\'est irréversible. ContactCtrl se ferme et redémarre comme après l\'installation.</string>
     <string name="lock_erase_confirm">Tout effacer</string>
-    <string name="lock_erase_failed">Le verrouillage est toujours actif : un élément n\'a pas pu être supprimé. Réessayez, ou effacez le stockage de ContactCtrl dans les paramètres Android.</string>
+    <string name="lock_erase_failed">Verrouillage toujours actif : tout n\'a pas été supprimé. Réessayez.</string>
     <string name="lock_reset_prompt_title">Réinitialiser le verrouillage de ContactCtrl</string>
     <string name="lock_reset_prompt_subtitle">Utilisez le verrouillage d\'écran de votre téléphone pour confirmer votre identité</string>
     <string name="lock_reset_prompt_failed">Impossible d\'afficher le verrouillage d\'écran</string>
@@ -215,6 +215,7 @@
     <string name="export_vcf_sub">Enregistrer tous les contacts dans un seul fichier .vcf</string>
     <string name="export_running">Exportation…</string>
     <string name="export_failed">Impossible d\'exporter les contacts</string>
+    <string name="export_partly">Seulement %1$d contacts sur %2$d sont dans le fichier</string>
     <plurals name="export_done">
         <item quantity="one">%d contact exporté</item>
         <item quantity="other">%d contacts exportés</item>
