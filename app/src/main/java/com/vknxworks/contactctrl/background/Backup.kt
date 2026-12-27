@@ -1,5 +1,8 @@
 package com.vknxworks.contactctrl.background
 
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
+import java.io.File
 import android.Manifest
 import android.app.job.JobInfo
 import android.app.job.JobParameters
@@ -67,7 +70,25 @@ object BackupScheduler {
         return ok
     }
 
-    private suspend fun write(context: Context, tree: Uri, keep: Int): Boolean {
+    /** One at a time: a second one would take the first one's file for a half one. */
+    private val one = Mutex()
+
+    private suspend fun write(context: Context, tree: Uri, keep: Int): Boolean = one.withLock {
+        val half = HalfBackup(File(context.noBackupFilesDir, "backup-being-written"))
+        half.remove { left -> removeHalf(context, Uri.parse(left)) }
+        writeNow(context, tree, keep, half)
+    }
+
+    /** Deletes what a backup left that Android stopped halfway. True when it's gone. */
+    private fun removeHalf(context: Context, file: Uri): Boolean {
+        val resolver = context.contentResolver
+        val name = resolver.query(file, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        // Not there any more, or renamed since: then it isn't this backup's any more.
+        if (name == null || !NAME.matches(name)) return true
+        return DocumentsContract.deleteDocument(resolver, file)
+    }
+
+    private suspend fun writeNow(context: Context, tree: Uri, keep: Int, half: HalfBackup): Boolean {
         val resolver = context.contentResolver
         // Contacts that can't be read now aren't "no contacts": the older backups may be the only copy.
         val keys = allContactKeys(resolver) ?: return false
@@ -81,6 +102,7 @@ object BackupScheduler {
         val name = PREFIX + stamp + ".vcf" + if (password != null) ProtectedFile.EXTENSION else ""
         val mime = if (password != null) "application/octet-stream" else "text/x-vcard"
         val file = DocumentsContract.createDocument(resolver, dir, mime, name) ?: return false
+        half.begin(file.toString())
         val written = runCatching {
             resolver.openOutputStream(file, "wt")?.let { raw ->
                 (if (password != null) ProtectingOutputStream(raw, password) else raw).use { writeVCards(context, keys, it) }
@@ -89,9 +111,10 @@ object BackupScheduler {
         password?.fill('\u0000')
         if (written < 0 || (written == 0 && keys.isNotEmpty())) {
             // A half-written file of our own from this very run: remove it so it isn't mistaken for a backup.
-            runCatching { DocumentsContract.deleteDocument(resolver, file) }
+            if (runCatching { DocumentsContract.deleteDocument(resolver, file) }.getOrDefault(false)) half.end()
             return false
         }
+        half.end()
         // An older backup only makes place for one with the contacts in it.
         if (mayPrune(written, keys.size)) prune(context, tree, keep)
         return true
@@ -121,6 +144,26 @@ object BackupScheduler {
 
     private const val PREFIX = "contactctrl-backup-"
     internal val NAME = Regex("^contactctrl-backup-\\d{4}-\\d{2}-\\d{2}-\\d{4}( \\(\\d+\\))?\\.vcf(( \\(\\d+\\))?\\.enc)?$")
+}
+
+/**
+ * Remembers in [mark] which backup is being written. Android can end the app halfway, and such a file looks like a
+ * whole backup: it would take the place of one when old ones are cleaned up.
+ */
+internal class HalfBackup(private val mark: File) {
+    fun begin(file: String) = mark.writeText(file)
+
+    /** The backup is whole, or gone. */
+    fun end() {
+        mark.delete()
+    }
+
+    /** Has [delete] remove what is left of an earlier one. It is tried again next time when that fails. */
+    fun remove(delete: (String) -> Boolean) {
+        if (!mark.isFile) return
+        val left = runCatching { mark.readText() }.getOrNull() ?: return
+        if (left.isBlank() || runCatching { delete(left) }.getOrDefault(false)) mark.delete()
+    }
 }
 
 /** Runs the scheduled backup. */

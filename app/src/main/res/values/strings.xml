@@ -411,4 +411,6 @@
     <string name="settings_unreadable_sure_body">Your own settings have to be made again. Options such as \"Hide in screenshots\" will be off. The damaged file is kept. Contacts you merged stay merged, but ContactCtrl can\'t separate them again, and pairs you marked as not duplicates are suggested again.</string>
     <string name="settings_unreadable_back">Back</string>
     <string name="settings_unreadable_failed">That didn\'t work.</string>
+    <string name="export_kept_partly">Only %1$d of %2$d contacts could be read. Your file is unchanged.</string>
+    <string name="export_no_room">Too little space to replace the file. It is unchanged.</string>
 </resources>

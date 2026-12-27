@@ -412,4 +412,6 @@
     <string name="settings_unreadable_sure_body">Deine eigenen Einstellungen musst du neu vornehmen. Optionen wie „In Screenshots verbergen“ sind dann aus. Die beschädigte Datei wird aufbewahrt. Zusammengeführte Kontakte bleiben zusammen, aber ContactCtrl kann sie nicht mehr trennen, und Paare, die du als keine Duplikate markiert hast, werden wieder vorgeschlagen.</string>
     <string name="settings_unreadable_back">Zurück</string>
     <string name="settings_unreadable_failed">Das hat nicht geklappt.</string>
+    <string name="export_kept_partly">Nur %1$d von %2$d Kontakten lesbar. Deine Datei ist unverändert.</string>
+    <string name="export_no_room">Zu wenig Platz, um die Datei zu ersetzen. Sie ist unverändert.</string>
 </resources>

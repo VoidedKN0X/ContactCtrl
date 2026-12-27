@@ -53,7 +53,7 @@ fun SettingsFileGroup(settings: AppSettings) {
                 return@launch
             }
             val text = SettingsBackup.encode(SettingsBackup.of(own, BuildConfig.VERSION_NAME, OffsetDateTime.now().toString()))
-            val ok = runCatching { context.contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray()) } != null }.getOrDefault(false)
+            val ok = runCatching { com.vknxworks.contactctrl.data.ChosenFile.write(context.contentResolver, uri) { it.write(text.toByteArray()) } }.isSuccess
             withContext(Dispatchers.Main) {
                 Toast.makeText(context, context.getString(if (ok) R.string.settings_file_saved else R.string.settings_file_failed), Toast.LENGTH_SHORT).show()
             }

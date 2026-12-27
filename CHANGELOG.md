@@ -4,6 +4,15 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.5 (2026-12-27)
+
+CHECKED_LINE
+
+### Fixed
+- **An earlier export you replace stays as it is until the new one is whole.** Before, it was emptied first: when Android stopped the export halfway, or not every contact could be read, the good file was gone. Found by reading the code.
+- A scheduled backup that Android stopped halfway is removed at the next backup. Before, it counted as one of the backups you keep. Found by reading the code.
+- A settings file that couldn't be written to its end is deleted, not left half.
+
 ## v0.14.4 (2026-12-26)
 
 Checked before this release was published, on a Samsung Galaxy S9 with test builds shrunk like the released ones, without network permission, with two made-up contacts and made-up private contacts, and without a crash. Updating from 0.14.3 with the app lock on kept the PIN, the private contacts and the backup password; a wrong PIN was refused. **Backups and exports:** with "Keep: the newest backup", a scheduled backup that came due while ContactCtrl wasn't allowed to read the contacts made no file and left the earlier one; once allowed again, a new one took its place. An export of all contacts into an existing file, with the permission taken away while Android's file page was open, said "Couldn't export the contacts" and left the file as it was. Two contacts were merged and separated again after a restart. **App lock:** turned off and on again with a restart after each, also with Cancel and Back tapped while it was being saved; typing four digits, turning the phone and finishing the PIN, in Dutch and German with large text; and "Forgot PIN?" to its end, after which a new private contact was kept after a restart. With a stand-in for the finger, turning on the fingerprint asked for the PIN first; it stayed off after a wrong PIN, Back and Cancel, and went on after the right one. With damaged settings, exporting them said so and left no file, and an existing file stayed as it was. **Looks:** the list, a contact, the edit page and the settings in the light theme and with large and the largest text, where nothing was cut off or overlapped, and the first page in Dutch, German and French. It opened in 0.33 seconds instead of 0.45 (average of three starts). **Only in an automatic test:** that an empty or incomplete backup never takes the place of an older one. **Only read in the code:** a backup while Android gives no contacts although it is allowed, a merge that can't be written down, and the text of "Start over" for merged contacts. **Not tried:** a real finger, and contacts of a real account.

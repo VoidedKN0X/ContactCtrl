@@ -1,5 +1,11 @@
 package com.vknxworks.contactctrl.ui.settings
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import com.vknxworks.contactctrl.data.Waiting
+import com.vknxworks.contactctrl.data.Saving
+import com.vknxworks.contactctrl.data.PickedUri
+import com.vknxworks.contactctrl.data.NoRoomException
 import com.vknxworks.contactctrl.ui.theme.PulseAccent
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -132,6 +138,9 @@ private fun NewContactsGroup(settings: AppSettings, set: ((AppSettings) -> AppSe
     }
 }
 
+/** Not every contact could be read: a file that has them may be the better one. */
+private class NotAllException(val written: Int) : Exception()
+
 @Composable
 private fun ImportExportGroup() {
     val context = LocalContext.current
@@ -149,16 +158,30 @@ private fun ImportExportGroup() {
             // to replace stays as it is when the contacts can't be read.
             val keys = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { allContactKeys(context.contentResolver) }
             if (keys == null) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.vknxworks.contactctrl.data.ChosenFile.deleteIfEmpty(context.contentResolver, uri) }
-            val n = if (keys == null) -1 else runCatching {
-                context.contentResolver.openOutputStream(uri, "wt")?.use { writeVCards(context, keys, it) } ?: -1
-            }.getOrDefault(-1)
             val all = keys?.size ?: 0
+            val dir = context.cacheDir
+            // An earlier file you picked stays as it is until the new one is whole.
+            val saving = Saving<Int>(PickedUri(context.contentResolver, uri), { dir.usableSpace }, { Waiting(dir) })
+            var kept: String? = null
+            val n = if (keys == null) -1 else try {
+                saving.run(check = { if (it < all) throw NotAllException(it) }) { open ->
+                    withContext(Dispatchers.IO) { open(-1).use { writeVCards(context, keys, it) } }.also { if (it == 0 && all > 0) throw NotAllException(0) }
+                }
+            } catch (e: NotAllException) {
+                if (saving.untouched) kept = context.getString(R.string.export_kept_partly, e.written, all)
+                -1
+            } catch (e: NoRoomException) {
+                kept = context.getString(R.string.export_no_room)
+                -1
+            } catch (e: Exception) {
+                -1
+            }
             exporting = false
             kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                 Toast.makeText(
                     context,
-                    when {
-                        n < 0 || (n == 0 && all > 0) -> context.getString(R.string.export_failed)
+                    kept ?: when {
+                        n < 0 -> context.getString(R.string.export_failed)
                         n < all -> context.getString(R.string.export_partly, n, all)
                         else -> context.resources.getQuantityString(R.plurals.export_done, n, n)
                     },

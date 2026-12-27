@@ -450,4 +450,6 @@
     <string name="licence_subtitle">GNU General Public License v3.0</string>
     <string name="about_footer">ContactCtrl %1$s · VKNXWorks</string>
     <string name="label_lock_brand">VKNXWorks · Ctrl</string>
+    <string name="export_kept_partly">Slechts %1$d van %2$d contacten gelezen. Je bestand is ongewijzigd.</string>
+    <string name="export_no_room">Te weinig ruimte om het bestand te vervangen. Het is ongewijzigd.</string>
 </resources>

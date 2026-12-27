@@ -413,4 +413,6 @@
     <string name="settings_unreadable_sure_body">Vous devrez refaire vos propres réglages. Les options comme « Masquer dans les captures d\'écran » seront désactivées. Le fichier endommagé est conservé. Les contacts fusionnés le restent, mais ContactCtrl ne peut plus les séparer, et les paires que vous aviez marquées comme n\'étant pas des doublons sont de nouveau proposées.</string>
     <string name="settings_unreadable_back">Retour</string>
     <string name="settings_unreadable_failed">Cela n\'a pas fonctionné.</string>
+    <string name="export_kept_partly">Seuls %1$d contacts sur %2$d ont pu être lus. Fichier inchangé.</string>
+    <string name="export_no_room">Pas assez de place pour remplacer le fichier. Il est inchangé.</string>
 </resources>
