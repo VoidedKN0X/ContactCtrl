@@ -82,7 +82,9 @@ object BackupScheduler {
     /** Deletes what a backup left that Android stopped halfway. True when it's gone. */
     private fun removeHalf(context: Context, file: Uri): Boolean {
         val resolver = context.contentResolver
-        val name = resolver.query(file, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null)?.use { if (it.moveToFirst()) it.getString(0) else null }
+        // No answer isn't "not there any more": then it is tried again next time.
+        val rows = resolver.query(file, arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME), null, null, null) ?: return false
+        val name = rows.use { if (it.moveToFirst()) it.getString(0) ?: return false else null }
         // Not there any more, or renamed since: then it isn't this backup's any more.
         if (name == null || !NAME.matches(name)) return true
         return DocumentsContract.deleteDocument(resolver, file)
@@ -102,7 +104,11 @@ object BackupScheduler {
         val name = PREFIX + stamp + ".vcf" + if (password != null) ProtectedFile.EXTENSION else ""
         val mime = if (password != null) "application/octet-stream" else "text/x-vcard"
         val file = DocumentsContract.createDocument(resolver, dir, mime, name) ?: return false
-        half.begin(file.toString())
+        // Without that note a half file could pass for a whole backup later, so then there is none this time.
+        if (runCatching { half.begin(file.toString()) }.isFailure) {
+            if (runCatching { DocumentsContract.deleteDocument(resolver, file) }.getOrDefault(false)) half.end()
+            return false
+        }
         val written = runCatching {
             resolver.openOutputStream(file, "wt")?.let { raw ->
                 (if (password != null) ProtectingOutputStream(raw, password) else raw).use { writeVCards(context, keys, it) }
