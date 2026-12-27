@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.14.5 (2026-12-27)
 
-CHECKED_LINE
+Checked before this release was published, with test builds shrunk like the released ones that can't use the network, made-up contacts and made-up private contacts, and without a crash. **On a Samsung Galaxy S9:** updating from 0.14.4 with the app lock on, where the PIN, the private contacts and the backup password stayed. **With ContactCtrl ended by Android while the file page was open:** the settings were saved whole after the PIN; and when they couldn't be read, no new file was left and an earlier one stayed as it was. **On an Android emulator:** exporting all contacts over an earlier file: with one of five contacts unreadable, that file stayed as it was and ContactCtrl said so; with all five readable, and ContactCtrl ended by Android behind the file page, the new one took its place whole. Into a new file, the four readable contacts were written. A scheduled backup that was stopped halfway was gone after the next one, and the three newest whole ones stayed. **Only in automatic tests:** too little space on the phone, and a folder that doesn't answer. **Not tried again,** because nothing in them changed: turning the lock off and on, the fingerprint, languages, large text and the light theme.
 
 ### Fixed
 - **An earlier export you replace stays as it is until the new one is whole.** Before, it was emptied first: when Android stopped the export halfway, or not every contact could be read, the good file was gone. Found by reading the code.
