@@ -40,7 +40,8 @@ Part of the [Ctrl series](#the-ctrl-series) by VKNXWorks.
 - **Settings file:** export ContactCtrl's settings to a file and import them on another phone, after seeing which settings will be replaced. Never includes contacts, private contacts, the PIN or the backup folder. An import can make the app lock stricter (Hide in screenshots / recent apps on, Lock again sooner) but never weaker
 - **App lock** with its own PIN and optional fingerprint unlock, and **Hide in screenshots** / **Hide in recent apps** (both off until you turn them on)
 - **English, Dutch, French and German:** ContactCtrl follows your phone's language (Dutch, French or German when the phone is set to one of them, English otherwise). Android's per-app language setting lists them too
-- **Ctrl / Pulse look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, high contrast, one accent colour per app (or your wallpaper's), your phone's own font and JetBrains Mono; landscape, tablet and foldable layouts
+- **Ctrl Tonal look**, shared by every Ctrl app: dark and light, following your phone's dark theme setting, one accent colour per app (or your wallpaper's), your phone's own fonts; landscape, tablet and foldable layouts
+- **Short vibrations** when you switch tabs, flip a switch or type your PIN; a firmer one when you hold a contact or copy a detail by holding it and after a wrong PIN. They are Android's own touch feedback, which has its setting in Android
 
 ## Requirements
 
@@ -224,4 +225,4 @@ Native apps for self-hosted services and everyday tools, all with the same desig
 
 ContactCtrl is licensed under the [GNU General Public License v3.0](LICENSE). © VKNXWorks
 
-Font, bundled in the app (nothing is downloaded): [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), under the SIL Open Font License 1.1 ([FONT-LICENSE-JetBrainsMono.txt](FONT-LICENSE-JetBrainsMono.txt)). Everything else uses your phone's own font.
+The app uses your phone's own fonts; none are bundled.
