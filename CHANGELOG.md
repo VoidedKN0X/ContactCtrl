@@ -6,7 +6,7 @@ To publish a new version: bump `versionCode` and `versionName` in `app/build.gra
 
 ## v0.14.6 (2026-12-30)
 
-CHECKED
+Checked before this release was published, with test copies that can't use the network, made-up contacts and without a crash of ContactCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one and without access to contacts: updated from 0.14.5 with the app lock on, where the PIN was kept; the app lock turned off and on again, each with a restart; the settings at the largest text upright, and on its side at the largest and at the normal text. **On an Android emulator,** with copies that measure every page: German and French at the largest text upright, German on its side at the largest and at the normal text, with questions, menus, a QR code and the date question open; and a wrong PIN with the phone on its side and upright. **Not tried:** scanning the QR code with another phone, contacts of an online account, and a real finger.
 
 ### Fixed
 - **With large text or the phone on its side, menus and lists at the bottom of the screen scroll to their last row.** Before, "Delete" in a contact's menu and the last labels could be out of reach.
