@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl
 
+import com.vknxworks.contactctrl.ui.components.textLines
 import com.vknxworks.contactctrl.ui.theme.pulseBackground
 import android.content.ContentUris
 import android.content.Intent
@@ -154,8 +155,8 @@ private fun PickerScreen(mode: PickerActivity.Mode, onCancel: () -> Unit, onPick
                         ContactAvatar(r.name, r.photo)
                         Spacer(Modifier.width(14.dp))
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                            Text(r.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            if (!r.detail.isNullOrBlank()) Text(r.detail, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            Text(r.name, style = MaterialTheme.typography.bodyLarge, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
+                            if (!r.detail.isNullOrBlank()) Text(r.detail, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }

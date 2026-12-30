@@ -4,6 +4,18 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.6 (2026-12-30)
+
+CHECKED
+
+### Fixed
+- **With large text or the phone on its side, menus and lists at the bottom of the screen scroll to their last row.** Before, "Delete" in a contact's menu and the last labels could be out of reach.
+- **When you add a birthday or another date, "Year unknown" stands below the calendar.** It lay over the title of the question.
+- With the phone on its side, a contact's QR code is shown whole. Its lower half was below the edge.
+- With large text, names, labels, settings and buttons get more lines instead of ending in dots.
+- With the phone on its side, or with large text, a question uses more of the screen and scrolls as a whole, so that a long one can be read to its end. Buttons that don't fit beside each other stand under each other.
+- The bars at the top and bottom of the screen keep readable icons while a list or menu is open.
+
 ## v0.14.5 (2026-12-27)
 
 Checked before this release was published, with test builds shrunk like the released ones that can't use the network, made-up contacts and made-up private contacts, and without a crash. **On a Samsung Galaxy S9:** updating from 0.14.4 with the app lock on, where the PIN, the private contacts and the backup password stayed. **With ContactCtrl ended by Android while the file page was open:** the settings were saved whole after the PIN; and when they couldn't be read, no new file was left and an earlier one stayed as it was. **On an Android emulator:** exporting all contacts over an earlier file: with one of five contacts unreadable, that file stayed as it was and ContactCtrl said so; with all five readable, and ContactCtrl ended by Android behind the file page, the new one took its place whole. Into a new file, the four readable contacts were written. A scheduled backup that was stopped halfway was gone after the next one, and the three newest whole ones stayed. **Only in automatic tests:** too little space on the phone, and a folder that doesn't answer. **Not tried again,** because nothing in them changed: turning the lock off and on, the fingerprint, languages, large text and the light theme.

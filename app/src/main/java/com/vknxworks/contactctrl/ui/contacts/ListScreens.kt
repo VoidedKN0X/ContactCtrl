@@ -1,4 +1,5 @@
 package com.vknxworks.contactctrl.ui.contacts
+import com.vknxworks.contactctrl.ui.components.textLines
 import androidx.compose.runtime.LaunchedEffect
 import com.vknxworks.contactctrl.ui.theme.EggKind
 import com.vknxworks.contactctrl.ui.theme.rememberEgg
@@ -330,7 +331,7 @@ private fun FilterBar(label: String, count: Int, onClear: () -> Unit) {
         Spacer(Modifier.width(8.dp))
         Text(
             stringResource(R.string.filter_showing, label, count),
-            style = CtrlType.Data, color = CtrlColors.AccentText, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            style = CtrlType.Data, color = CtrlColors.AccentText, maxLines = textLines(1), overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
         CtrlSquareButton(Icons.Outlined.Close, stringResource(R.string.filter_clear), onClick = onClear, size = 36.dp, tint = CtrlColors.Muted)
@@ -378,8 +379,8 @@ private fun FilterOption(label: String, sub: String?, selected: Boolean, onClick
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = if (selected) CtrlColors.AccentText else CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = if (selected) CtrlColors.AccentText else CtrlColors.Text, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
+            if (sub != null) Text(sub, style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
         }
         if (selected) Icon(Icons.Outlined.Check, stringResource(R.string.selected), Modifier.size(20.dp), tint = CtrlColors.AccentText)
     }
@@ -443,8 +444,8 @@ fun ContactRow(
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(contact.shown(settings), style = MaterialTheme.typography.bodyLarge, color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (!subtitle.isNullOrBlank()) Text(subtitle, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(contact.shown(settings), style = MaterialTheme.typography.bodyLarge, color = CtrlColors.Text, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
+            if (!subtitle.isNullOrBlank()) Text(subtitle, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
         }
         if (contact.starred && !selecting) Icon(Icons.Outlined.Star, null, Modifier.size(18.dp), tint = CtrlColors.Muted)
     }

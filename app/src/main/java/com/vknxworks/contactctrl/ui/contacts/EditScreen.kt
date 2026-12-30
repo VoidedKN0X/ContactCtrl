@@ -56,6 +56,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,10 +69,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.vknxworks.contactctrl.EditActivity
 import com.vknxworks.contactctrl.R
@@ -368,7 +371,7 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
 
     if (photoMenu) {
         CtrlBottomSheet(onDismissRequest = { photoMenu = false }) {
-            Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 SheetAction(Icons.Outlined.Image, stringResource(R.string.photo_choose)) {
                     photoMenu = false
                     AppLock.expectReturn()
@@ -520,13 +523,26 @@ private fun EventDateDialog(value: String, onDismiss: () -> Unit, onPick: (Strin
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = CtrlColors.Text) } },
         colors = DatePickerDefaults.colors(containerColor = CtrlColors.Surface),
     ) {
-        DatePicker(state = state, showModeToggle = true, colors = DatePickerDefaults.colors(containerColor = CtrlColors.Surface))
-        Row(
-            Modifier.fillMaxWidth().clickable { noYear = !noYear }.padding(horizontal = 24.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(R.string.year_unknown), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-            CtrlSwitch(noYear, onCheckedChange = null)
+        // One column, and it scrolls: the dialog puts what it is given on top of each other, and "Year unknown" lay over the title.
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            val format = remember { DatePickerDefaults.dateFormatter() }
+            DatePicker(
+                state = state, dateFormatter = format, showModeToggle = true, colors = DatePickerDefaults.colors(containerColor = CtrlColors.Surface),
+                headline = {
+                    // One line of a fixed width: with large text the chosen date was cut off, so here the text stops growing at 1.2.
+                    val d = LocalDensity.current
+                    CompositionLocalProvider(LocalDensity provides Density(d.density, d.fontScale.coerceAtMost(1.2f))) {
+                        DatePickerDefaults.DatePickerHeadline(state.selectedDateMillis, state.displayMode, format, Modifier.padding(start = 24.dp, end = 12.dp, bottom = 12.dp))
+                    }
+                },
+            )
+            Row(
+                Modifier.fillMaxWidth().clickable { noYear = !noYear }.padding(horizontal = 24.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(stringResource(R.string.year_unknown), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                CtrlSwitch(noYear, onCheckedChange = null)
+            }
         }
     }
 }

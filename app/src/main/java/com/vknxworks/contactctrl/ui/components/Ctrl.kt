@@ -1,4 +1,13 @@
 package com.vknxworks.contactctrl.ui.components
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.vknxworks.contactctrl.ui.theme.islandToggle
@@ -306,7 +315,7 @@ fun CtrlButton(
             Icon(icon, null, Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
         }
-        Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -406,19 +415,37 @@ fun CtrlAlertDialog(
     title: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
 ) {
+    // In a low window (a phone on its side) or with large text, title and text scroll together: the title alone left no room for the text, or the text's end was out of reach.
+    val low = text != null && with(LocalDensity.current) { fontScale >= 1.3f || LocalWindowInfo.current.containerSize.height.toDp() < 480.dp }
     AlertDialog(
         onDismissRequest = onDismissRequest,
-        confirmButton = confirmButton,
-        dismissButton = dismissButton,
-        title = title,
-        text = text,
-        modifier = Modifier.border(1.dp, CtrlColors.Outline, CtrlShapes.Dialog),
+        confirmButton = {
+            // Under each other when they don't fit beside each other. Material's own row lets a button of two lines touch the next.
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End), itemVerticalAlignment = Alignment.CenterVertically) {
+                dismissButton?.invoke()
+                confirmButton()
+            }
+        },
+        title = title.takeUnless { low },
+        text = if (low) ({ AllScrolls(title, text) }) else text,
+        modifier = (if (low) Modifier.padding(horizontal = 16.dp) else Modifier).border(1.dp, CtrlColors.Outline, CtrlShapes.Dialog),
+        // Wider on a low screen: more of the text is in sight, and a button's words stay together.
+        properties = DialogProperties(usePlatformDefaultWidth = !low),
         shape = CtrlShapes.Dialog,
         containerColor = CtrlColors.Surface,
         titleContentColor = CtrlColors.Text,
         textContentColor = CtrlColors.Muted,
         tonalElevation = 0.dp,
     )
+}
+
+@Composable
+private fun AllScrolls(title: (@Composable () -> Unit)?, text: (@Composable () -> Unit)?) {
+    Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        title?.let { CompositionLocalProvider(LocalContentColor provides CtrlColors.Text) { ProvideTextStyle(MaterialTheme.typography.headlineSmall, it) } }
+        // A part of the text that scrolls by itself needs a limit here. A list longer than this one scrolls by itself.
+        Box(Modifier.heightIn(max = 4000.dp)) { text?.invoke() }
+    }
 }
 
 /**
@@ -440,8 +467,22 @@ fun CtrlBottomSheet(
         contentColor = CtrlColors.Text,
         tonalElevation = 0.dp,
         dragHandle = { BottomSheetDefaults.DragHandle(color = CtrlColors.ControlOutline) },
-        content = content,
-    )
+    ) {
+        SheetBars()
+        content()
+    }
+}
+
+/** A sheet is a window of its own, and Material sets the colour of its status bar letters only once: they follow a change between light and dark here. */
+@Composable
+internal fun SheetBars() {
+    val view = androidx.compose.ui.platform.LocalView.current
+    val dark = com.vknxworks.contactctrl.ui.theme.LocalCtrlColors.current.isDark
+    androidx.compose.runtime.SideEffect {
+        (view.parent as? androidx.compose.ui.window.DialogWindowProvider)?.window?.let { w ->
+            androidx.core.view.WindowCompat.getInsetsController(w, view).run { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
+        }
+    }
 }
 
 // ---------- Bottom bar ----------

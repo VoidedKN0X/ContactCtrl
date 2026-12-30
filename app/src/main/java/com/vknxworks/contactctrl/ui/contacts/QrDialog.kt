@@ -21,6 +21,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -69,8 +71,10 @@ fun ContactQrDialog(d: ContactDetail, onDismiss: () -> Unit) {
 @Composable
 private fun QrImage(qr: QrCode, description: String) {
     val quiet = 4
+    // With the phone on its side the whole code has to be in sight: a camera can't read one that has to be scrolled.
+    val room = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.height.toDp() } - 220.dp
     Box(
-        Modifier.widthIn(max = 320.dp).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color.White)
+        Modifier.widthIn(max = room.coerceIn(160.dp, 320.dp)).fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(12.dp)).background(Color.White)
             .semantics { contentDescription = description },
     ) {
         Canvas(Modifier.fillMaxWidth().aspectRatio(1f).padding(2.dp)) {

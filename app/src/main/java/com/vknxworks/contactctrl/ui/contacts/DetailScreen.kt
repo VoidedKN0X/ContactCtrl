@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl.ui.contacts
 
+import com.vknxworks.contactctrl.ui.components.textLines
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -259,7 +260,7 @@ fun DetailScreen(id: Long, key: String) {
 
     if (menu && d != null) {
         CtrlBottomSheet(onDismissRequest = { menu = false }) {
-            Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 SheetAction(Icons.Outlined.Share, stringResource(R.string.share)) {
                     menu = false
                     scope.launch { shareContacts(context, listOf(d.lookupKey), d.displayName) }
@@ -311,7 +312,7 @@ fun DetailScreen(id: Long, key: String) {
         val assignable = remember(d, groups) { c.contacts.groupsStore.assignable(d, groups) }
         CtrlBottomSheet(onDismissRequest = { labelSheet = false }) {
             Text(stringResource(R.string.labels_title), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
-            Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 if (assignable.isEmpty()) {
                     Text(
                         stringResource(if (d.writable) R.string.labels_none_here else R.string.read_only_body),
@@ -364,7 +365,7 @@ internal fun Header(d: ContactDetail, version: Int) {
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         ContactAvatar(d.displayName, d.photoUri, size = 112.dp, photoKey = version)
-        Text(d.displayName, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = 3, overflow = TextOverflow.Ellipsis)
+        Text(d.displayName, style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Center, maxLines = textLines(3), overflow = TextOverflow.Ellipsis)
         val sub = listOf(d.title, d.company).filter { it.isNotBlank() }.joinToString(" · ")
         if (sub.isNotBlank()) Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, textAlign = TextAlign.Center)
     }

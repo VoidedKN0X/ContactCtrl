@@ -237,7 +237,7 @@ fun PrivateDetailScreen(id: String) {
 
     if (menu && contact != null) {
         CtrlBottomSheet(onDismissRequest = { menu = false }) {
-            Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 12.dp)) {
                 SheetAction(Icons.Outlined.QrCode2, stringResource(R.string.qr_share)) { menu = false; showQr = true }
                 if (context.hasPermission(android.Manifest.permission.WRITE_CONTACTS)) {
                     SheetAction(Icons.Outlined.LockOpen, stringResource(R.string.private_move_out)) { menu = false; confirmMove = true }

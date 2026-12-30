@@ -1,5 +1,6 @@
 package com.vknxworks.contactctrl.ui.contacts
 
+import com.vknxworks.contactctrl.ui.components.textLines
 import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -183,7 +184,7 @@ private fun GroupCard(g: DupGroup, raws: Map<Long, List<RawRef>>, busy: Boolean,
         Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             CtrlButton(stringResource(R.string.merge), onClick = onMerge, modifier = Modifier.weight(1f), icon = Icons.AutoMirrored.Outlined.CallMerge, enabled = !busy)
             CtrlSecondaryButton(onClick = onDismiss, modifier = Modifier.weight(1f).heightIn(min = 56.dp), enabled = !busy) {
-                Text(stringResource(R.string.not_duplicates), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.not_duplicates), maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -212,11 +213,11 @@ private fun MemberRow(m: DupContact, raws: List<RawRef>, onClick: () -> Unit) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(
                 m.name.ifBlank { m.phones.firstOrNull() ?: m.emails.firstOrNull().orEmpty() },
-                style = MaterialTheme.typography.bodyLarge, color = CtrlColors.Text, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyLarge, color = CtrlColors.Text, maxLines = textLines(1), overflow = TextOverflow.Ellipsis,
             )
             val sub = listOfNotNull(m.phones.firstOrNull(), m.emails.firstOrNull()).joinToString(" · ")
-            if (sub.isNotBlank()) Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (accounts.isNotEmpty()) Text(accounts.joinToString(", "), style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (sub.isNotBlank()) Text(sub, style = CtrlType.Data, color = CtrlColors.Muted, maxLines = textLines(1), overflow = TextOverflow.Ellipsis)
+            if (accounts.isNotEmpty()) Text(accounts.joinToString(", "), style = MaterialTheme.typography.bodySmall, color = CtrlColors.Muted, maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -225,7 +226,7 @@ private fun MemberRow(m: DupContact, raws: List<RawRef>, onClick: () -> Unit) {
 private fun UndoBar(text: String, onUndo: () -> Unit, onClose: () -> Unit, modifier: Modifier = Modifier) {
     CtrlCard(modifier.fillMaxWidth(), padding = PaddingValues(start = 16.dp, end = 8.dp, top = 6.dp, bottom = 6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(text, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Text, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(text, style = MaterialTheme.typography.bodyMedium, color = CtrlColors.Text, modifier = Modifier.weight(1f), maxLines = textLines(2), overflow = TextOverflow.Ellipsis)
             TextButton(onClick = onUndo) { Text(stringResource(R.string.undo), color = CtrlColors.AccentText) }
             CtrlSquareButton(Icons.Outlined.Close, stringResource(R.string.close), onClick = onClose, size = 36.dp, tint = CtrlColors.Muted)
         }
