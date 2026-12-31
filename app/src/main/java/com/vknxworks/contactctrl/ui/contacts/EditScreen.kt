@@ -292,7 +292,7 @@ fun EditScreen(id: Long, key: String, prefill: Boolean, privateMode: Boolean = f
             loadFailed -> MessageView(Icons.Outlined.Sync, stringResource(R.string.read_only), stringResource(R.string.read_only_body))
             start == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator(color = CtrlColors.AccentText) }
             else -> Column(
-                Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(bottom = 32.dp),
+                Modifier.fillMaxSize().imePadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 32.dp),
             ) {
                 // Photo (phone contacts only: private contacts have none)
                 if (!privateMode) Box(Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 8.dp), contentAlignment = Alignment.Center) {

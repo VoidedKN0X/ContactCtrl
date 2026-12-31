@@ -3,6 +3,7 @@ package com.vknxworks.contactctrl.ui.contacts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -24,6 +25,7 @@ import com.vknxworks.contactctrl.data.contacts.ContactSummary
 import com.vknxworks.contactctrl.ui.components.Group
 import com.vknxworks.contactctrl.ui.components.GroupRow
 import com.vknxworks.contactctrl.ui.components.ScreenTopBar
+import com.vknxworks.contactctrl.ui.components.keyboardOnItsSide
 import com.vknxworks.contactctrl.ui.nav.EditRoute
 import com.vknxworks.contactctrl.ui.nav.LocalNavigator
 
@@ -42,8 +44,8 @@ fun AddToScreen() {
     // Keep what the other app sent for whichever edit screen opens next.
     val sent = remember { c.prefill }
 
-    Column(Modifier.fillMaxSize()) {
-        ScreenTopBar(stringResource(R.string.add_to_title))
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        if (!keyboardOnItsSide()) ScreenTopBar(stringResource(R.string.add_to_title))
         SearchField(query) { query = it }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {

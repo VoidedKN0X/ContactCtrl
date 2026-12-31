@@ -55,6 +55,7 @@ import com.vknxworks.contactctrl.ui.common.ContactAvatar
 import com.vknxworks.contactctrl.ui.common.ContactsPermissionGate
 import com.vknxworks.contactctrl.ui.common.typeLabel
 import com.vknxworks.contactctrl.ui.components.CtrlSquareButton
+import com.vknxworks.contactctrl.ui.components.keyboardOnItsSide
 import com.vknxworks.contactctrl.ui.components.MessageView
 import com.vknxworks.contactctrl.ui.contacts.SearchField
 import com.vknxworks.contactctrl.ui.theme.CtrlColors
@@ -126,7 +127,7 @@ private fun PickerScreen(mode: PickerActivity.Mode, onCancel: () -> Unit, onPick
     }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = Gutter, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!keyboardOnItsSide()) Row(Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = Gutter, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             CtrlSquareButton(Icons.Outlined.Close, stringResource(R.string.cancel), onClick = onCancel)
             Spacer(Modifier.width(14.dp))
             Text(

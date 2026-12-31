@@ -4,6 +4,15 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.7 (2026-12-31)
+
+Checked before this release was published, with test copies that can't use the network, made-up contacts and without a crash of ContactCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one and without access to contacts: updated from 0.14.6 with the app lock on, where the PIN was kept and a wrong one was refused; Back pressed twice while a new PIN was being saved; the app lock turned off and on again, each with a restart; the PIN page on its side in German at the largest text. **On an Android emulator,** with copies that measure every page: a new contact with all fifteen fields and a birthday filled in, saved, and read again after a restart; settings changed and read again after a restart; something typed in the lowest field of the pages and questions that have one, with the keyboard open, on its side in English at the normal text and in German at the largest, and upright in English; searching while choosing a number, and the notes of a new contact, compared with 0.14.6. **Not tried:** contacts of an online account, and a real finger.
+
+### Fixed
+- **The notes of a contact can be read while you type them.** They were hidden by the keyboard: the page scrolled to its end before the keyboard took its room.
+- **Searching on a phone on its side.** The search field stood behind the keyboard, so that you couldn't see what you typed. The page's title makes way now while the keyboard is open.
+- With the keyboard open on a phone on its side, the buttons of a question come right after its field, one swipe away. They stood behind the keyboard.
+
 ## v0.14.6 (2026-12-30)
 
 Checked before this release was published, with test copies that can't use the network, made-up contacts and without a crash of ContactCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one and without access to contacts: updated from 0.14.5 with the app lock on, where the PIN was kept; the app lock turned off and on again, each with a restart; the settings at the largest text upright, and on its side at the largest and at the normal text. **On an Android emulator,** with copies that measure every page: German and French at the largest text upright, German on its side at the largest and at the normal text, with questions, menus, a QR code and the date question open; and a wrong PIN with the phone on its side and upright. **Not tried:** scanning the QR code with another phone, contacts of an online account, and a real finger.
