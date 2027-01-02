@@ -1,4 +1,8 @@
 package com.vknxworks.contactctrl.ui.components
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.verticalScroll
 import com.vknxworks.contactctrl.ui.components.bottomClearance
 import com.vknxworks.contactctrl.ui.theme.glass
@@ -454,7 +458,7 @@ fun ConfirmDialog(title: String, body: String, confirm: String, onDismiss: () ->
 
 /** Asks for a short name, e.g. when renaming something. */
 @Composable
-fun NameDialog(title: String, initial: String, confirm: String = stringResource(R.string.save), onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+fun NameDialog(title: String, initial: String, confirm: String = stringResource(R.string.save), max: Int = 40, onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var text by remember { mutableStateOf(initial) }
     CtrlAlertDialog(
         onDismissRequest = onDismiss,
@@ -462,7 +466,8 @@ fun NameDialog(title: String, initial: String, confirm: String = stringResource(
         text = {
             CtrlTextField(
                 value = text,
-                onValueChange = { text = it.take(40) },
+                // A longer name that is there already isn't cut by changing it.
+                onValueChange = { text = it.take(maxOf(max, initial.length)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 modifier = Modifier.fillMaxWidth(),
@@ -474,3 +479,10 @@ fun NameDialog(title: String, initial: String, confirm: String = stringResource(
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel), color = CtrlColors.Text) } },
     )
 }
+
+/**
+ * The room above a panel. Without it, a panel pads its own top by how near it is to the edge, which changes its height,
+ * which moves it again: one that is almost as tall as the screen never came to rest, and didn't react to taps any more.
+ */
+@Composable
+fun panelTop(): Modifier = Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))

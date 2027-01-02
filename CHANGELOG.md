@@ -4,6 +4,14 @@ What changed in each ContactCtrl release. Every release on the [Releases page](h
 
 To publish a new version: bump `versionCode` and `versionName` in `app/build.gradle.kts`, add a section here, and push to `main`. Pushes without a version bump only build; they don't make a release.
 
+## v0.14.8 (2027-01-02)
+
+Checked before this release was published, with builds shrunk like the released one, without internet, and without a crash. **On a Samsung Galaxy S9:** updated from 0.14.7 with the app lock on, where a wrong PIN was refused and the right one opened the app; a new PIN, with Back tapped twice while it was being saved; the lock off and on again, with restarts; a private contact with a number and notes, and 11 settings changed, which were kept after a restart; and a panel that fills the screen on its side, the time of the birthday reminders, in six text sizes on its side and in three upright: opened, an entry tapped, scrolled to its last line and closed with Back. **On an Android emulator:** a label with a name of 56 characters, changed, which kept its 56 characters, also after a restart. **Not tried:** contacts of an online account, and a real fingerprint; nothing in them changed.
+
+### Fixed
+- **A panel that fills almost the whole screen reacts to taps.** In two of the Ctrl apps, such a panel took no tap and didn't close with Back, with the phone on its side or with large text. ContactCtrl has the same kind of panel; a narrow strip above it stays free now.
+- A label with a name longer than 40 characters is no longer cut to 40 when you change it. It can't get longer than it was: what you add pushes out the end.
+
 ## v0.14.7 (2026-12-31)
 
 Checked before this release was published, with test copies that can't use the network, made-up contacts and without a crash of ContactCtrl. **On a Samsung Galaxy S9,** with copies shrunk like the released one and without access to contacts: updated from 0.14.6 with the app lock on, where the PIN was kept and a wrong one was refused; Back pressed twice while a new PIN was being saved; the app lock turned off and on again, each with a restart; the PIN page on its side in German at the largest text. **On an Android emulator,** with copies that measure every page: a new contact with all fifteen fields and a birthday filled in, saved, and read again after a restart; settings changed and read again after a restart; something typed in the lowest field of the pages and questions that have one, with the keyboard open, on its side in English at the normal text and in German at the largest, and upright in English; searching while choosing a number, and the notes of a new contact, compared with 0.14.6. **Not tried:** contacts of an online account, and a real finger.
